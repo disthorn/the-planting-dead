@@ -6,20 +6,20 @@ namespace Brackeys9.Entity
         where T : EntityStatemachine
         where T2 : EntityStatemachine
     {
-        public T2 InteractionStatemachine { get; protected set; }
+        public T2 FormStatemachine { get; protected set; }
 
         protected override void Update()
         {
             base.Update();
-            InteractionStatemachine.State.LogicUpdate();
+            FormStatemachine.State.LogicUpdate();
 
-            InteractionStatemachine.TransitionBetweenStates();
+            FormStatemachine.TransitionBetweenStates();
         }
 
         protected override void FixedUpdate()
         {
             base.FixedUpdate();
-            InteractionStatemachine.State.PhysicsUpdate();
+            FormStatemachine.State.PhysicsUpdate();
         }
     }
 
