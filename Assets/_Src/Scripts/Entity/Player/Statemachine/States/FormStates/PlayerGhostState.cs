@@ -12,54 +12,14 @@ namespace Brackeys9.Entity.Player
         public PlayerGhostState(
             EntityStatemachine statemachine,
             PlayerData data,
-            PlayerController controller,
-            string animationName
-        ) : base(statemachine, data, controller, animationName) { }
+            PlayerController controller
+        ) : base(statemachine, data, controller) { }
 
         public override void Enter()
         {
             base.Enter();
 
-            // _controller.Anim.runtimeAnimatorController = _controller.GhostAnim;
-            //
-            // if (Robot == null)
-            //     return;
-            //
-            // Robot.position = _controller.transform.position;
-            // var sprite = Robot.GetComponent<SpriteRenderer>();
-            // sprite.enabled = true;
-            // sprite.flipX = _controller.Coll.Coll.faceDir switch
-            // {
-            //     1 => false,
-            //     -1 => true,
-            //     _ => sprite.flipX
-            // };
-            //
-            // Robot.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
-            //
-            // Robot = null;
-        }
-
-        public override void Exit()
-        {
-            base.Exit();
-
-            // if (Robot == null)
-            //     return;
-            //
-            // _controller.transform.position = RobotPos;
-            // _controller.SetVelocityZero();
-            //
-            // _controller.Coll.Coll.faceDir = IsRobotFlipped switch
-            // {
-            //     true => -1,
-            //     false => 1
-            // };
-            //
-            // var sprite = Robot.GetComponent<SpriteRenderer>();
-            // sprite.enabled = false;
-            //
-            // Robot.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Static;
+            _controller.Anim.runtimeAnimatorController = _controller.GhostAnim;
         }
 
         public override void LogicUpdate()
@@ -70,13 +30,13 @@ namespace Brackeys9.Entity.Player
                 _controller.Coll.RobotRaycastHit()
                 && _controller.Coll.RobotRaycastHit().collider.CompareTag("Robot");
 
-            if (IsNextToRobot)
-            {
-                Robot = _controller.Coll.RobotRaycastHit().transform;
+            if (!IsNextToRobot)
+                return;
 
-                IsRobotFlipped = Robot.GetComponent<SpriteRenderer>().flipX;
-                RobotPos = Robot.position;
-            }
+            Robot = _controller.Coll.RobotRaycastHit().transform;
+
+            IsRobotFlipped = Robot.GetComponent<SpriteRenderer>().flipX;
+            RobotPos = Robot.position;
         }
 
         public void NullRobot()

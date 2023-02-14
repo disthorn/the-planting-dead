@@ -33,9 +33,11 @@ namespace Brackeys9.Entity.Player
                             && _controller.Statemachine.State != _controller.GhostExitState
                         )
                         {
+                            if (_controller.isTransitioning)
+                                return;
+
                             _input.SetInteractInputFalse();
                             _controller.Statemachine.ChangeState(_controller.GhostExitState);
-                            //ChangeState(_controller.RobotState);
                         }
                     }
                     else
@@ -52,12 +54,44 @@ namespace Brackeys9.Entity.Player
                     if (_input.InteractInput)
                     {
                         _input.SetInteractInputFalse();
+
+                        if (_controller.isTransitioning)
+                            return;
+
                         _controller.Statemachine.ChangeState(_controller.RobotExitState);
-                        //ChangeState(_controller.GhostState);
+                    }
+                    else if (_input.JumpInput)
+                    {
+                        _input.SetJumpInputFalse();
+
+                        if (_controller.isTransitioning)
+                            return;
+
+                        _controller.Statemachine.ChangeState(_controller.PickUpState);
                     }
                     break;
 
                 case PlayerCarryState:
+                    if (_input.JumpInput)
+                    {
+                        _input.SetJumpInputFalse();
+
+                        if (_controller.isTransitioning)
+                            return;
+
+                        _controller.Statemachine.ChangeState(_controller.PlaceDownState);
+                    }
+
+                    if (_input.InteractInput)
+                    {
+                        _input.SetInteractInputFalse();
+
+                        if (_controller.isTransitioning)
+                            return;
+
+                        ChangeState(_controller.RobotState);
+                        _controller.Statemachine.ChangeState(_controller.RobotExitState);
+                    }
                     break;
             }
         }

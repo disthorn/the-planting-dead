@@ -6,8 +6,6 @@ namespace Brackeys9.Entity
     {
         public string stateName;
 
-        protected string _animationName;
-
         protected float _startTime;
 
         protected bool _exitingState;

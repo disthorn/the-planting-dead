@@ -7,9 +7,8 @@ namespace Brackeys9.Entity.Player
         public PlayerRobotExitState(
             EntityStatemachine statemachine,
             PlayerData data,
-            PlayerController controller,
-            string animationName
-        ) : base(statemachine, data, controller, animationName) { }
+            PlayerController controller
+        ) : base(statemachine, data, controller) { }
 
         public override void Enter()
         {

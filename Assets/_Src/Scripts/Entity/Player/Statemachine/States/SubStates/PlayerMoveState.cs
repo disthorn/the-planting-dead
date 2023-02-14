@@ -7,9 +7,8 @@ namespace Brackeys9.Entity.Player
         public PlayerMoveState(
             EntityStatemachine statemachine,
             PlayerData data,
-            PlayerController controller,
-            string animationName
-        ) : base(statemachine, data, controller, animationName) { }
+            PlayerController controller
+        ) : base(statemachine, data, controller) { }
 
         public override void Enter()
         {
@@ -23,6 +22,10 @@ namespace Brackeys9.Entity.Player
 
                 case PlayerRobotState:
                     _controller.Anim.Play("RobotMove");
+                    break;
+
+                case PlayerCarryState:
+                    _controller.Anim.Play("CarryMove");
                     break;
             }
         }

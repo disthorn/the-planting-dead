@@ -30,6 +30,8 @@ namespace Brackeys9.Entity.Player
 
         public PlayerGhostExitState GhostExitState { get; private set; }
         public PlayerRobotExitState RobotExitState { get; private set; }
+        public PlayerPlaceDownState PlaceDownState { get; private set; }
+        public PlayerPickUpState PickUpState { get; private set; }
 
         public PlayerIdleState IdleState { get; private set; }
         public PlayerMoveState MoveState { get; private set; }
@@ -50,11 +52,19 @@ namespace Brackeys9.Entity.Player
             get => _ghostAnimator;
         }
 
+        public RuntimeAnimatorController CarryAnim
+        {
+            get => _carryAnimator;
+        }
+
         [SerializeField]
         private RuntimeAnimatorController _ghostAnimator;
 
         [SerializeField]
         private RuntimeAnimatorController _robotAnimator;
+
+        [SerializeField]
+        private RuntimeAnimatorController _carryAnimator;
 
         [SerializeField]
         private PlayerData _data;
@@ -70,6 +80,8 @@ namespace Brackeys9.Entity.Player
             Input = GetComponent<PlayerInputHandler>();
             Sprite = GetComponent<SpriteRenderer>();
             Anim = GetComponent<Animator>();
+
+            Anim.runtimeAnimatorController = GhostAnim;
 
             InitializeStates();
 
@@ -103,9 +115,6 @@ namespace Brackeys9.Entity.Player
         protected override void FixedUpdate()
         {
             base.FixedUpdate();
-
-            //if (isTransitioning)
-            //    return;
 
             ApplyGravity();
 
@@ -208,17 +217,19 @@ namespace Brackeys9.Entity.Player
 
         private void InitializeStates()
         {
-            GhostState = new PlayerGhostState(FormStatemachine, Data, this, "Ghost");
-            RobotState = new PlayerRobotState(FormStatemachine, Data, this, "Robot");
-            CarryState = new PlayerCarryState(FormStatemachine, Data, this, "Carry");
+            GhostState = new PlayerGhostState(FormStatemachine, Data, this);
+            RobotState = new PlayerRobotState(FormStatemachine, Data, this);
+            CarryState = new PlayerCarryState(FormStatemachine, Data, this);
 
-            IdleState = new PlayerIdleState(Statemachine, Data, this, "PlayerIdle");
-            MoveState = new PlayerMoveState(Statemachine, Data, this, "PlayerMove");
-            InAirState = new PlayerInAirState(Statemachine, Data, this, "PlayerInAir");
-            JumpState = new PlayerJumpState(Statemachine, Data, this, "PlayerJump");
+            IdleState = new PlayerIdleState(Statemachine, Data, this);
+            MoveState = new PlayerMoveState(Statemachine, Data, this);
+            InAirState = new PlayerInAirState(Statemachine, Data, this);
+            JumpState = new PlayerJumpState(Statemachine, Data, this);
 
-            GhostExitState = new PlayerGhostExitState(Statemachine, Data, this, "PlayerJump");
-            RobotExitState = new PlayerRobotExitState(Statemachine, Data, this, "PlayerJump");
+            GhostExitState = new PlayerGhostExitState(Statemachine, Data, this);
+            RobotExitState = new PlayerRobotExitState(Statemachine, Data, this);
+            PickUpState = new PlayerPickUpState(Statemachine, Data, this);
+            PlaceDownState = new PlayerPlaceDownState(Statemachine, Data, this);
         }
 
         public void ToRobot()
@@ -269,7 +280,27 @@ namespace Brackeys9.Entity.Player
             Debug.Log("You died! Please add proper death thank you!");
         }
 
-        public void CanFlip()
+        public void PickUp()
+        {
+            SetVelocityZero();
+
+            FormStatemachine.ChangeState(CarryState);
+            Statemachine.ChangeState(IdleState);
+
+            isTransitioning = false;
+        }
+
+        public void Place()
+        {
+            SetVelocityZero();
+
+            FormStatemachine.ChangeState(RobotState);
+            Statemachine.ChangeState(IdleState);
+
+            isTransitioning = false;
+        }
+
+        private void CanFlip()
         {
             if (Anim.CurrentClipName() == "GhostTurn" || Anim.CurrentClipName() == "RobotTurn")
             {

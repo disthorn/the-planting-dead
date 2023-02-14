@@ -58,6 +58,7 @@ MonoBehaviour:
   canFlip: 0
   _ghostAnimator: {fileID: 9100000, guid: 98c28609b40b6ef4c94064ca4aa820aa, type: 2}
   _robotAnimator: {fileID: 9100000, guid: aea3b8c952d37824891e83064f4a7449, type: 2}
+  _carryAnimator: {fileID: 9100000, guid: a1375cc10c33f7d4f90261f10b777cd9, type: 2}
   _data: {fileID: 11400000, guid: 4f45698d944d12649893856eb8415087, type: 2}
 --- !u!114 &913799534300471579
 MonoBehaviour:

@@ -5,9 +5,8 @@
         public PlayerInAirState(
             EntityStatemachine statemachine,
             PlayerData data,
-            PlayerController controller,
-            string animationName
-        ) : base(statemachine, data, controller, animationName) { }
+            PlayerController controller
+        ) : base(statemachine, data, controller) { }
 
         public override void Enter()
         {
@@ -20,7 +19,11 @@
                     break;
 
                 case PlayerRobotState:
-                    _controller.Anim.Play("RobotIdle");
+                    _controller.Anim.Play("RobotFall");
+                    break;
+
+                case PlayerCarryState:
+                    _controller.Anim.Play("CarryFall");
                     break;
             }
         }
@@ -33,6 +36,7 @@
 
             if (!_controller.Input.JumpInputStop)
                 return;
+
             if (_controller.velocity.y > _data.minJumpVelocity)
             {
                 _controller.SetVelocityY(_data.minJumpVelocity);

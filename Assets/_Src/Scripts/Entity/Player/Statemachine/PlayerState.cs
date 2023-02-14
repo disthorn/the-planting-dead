@@ -5,17 +5,15 @@
         protected PlayerController _controller;
         protected PlayerData _data;
 
-        public PlayerState(
+        protected PlayerState(
             EntityStatemachine statemachine,
             PlayerData data,
-            PlayerController controller,
-            string animationName
+            PlayerController controller
         )
         {
             _statemachine = statemachine;
             _data = data;
             _controller = controller;
-            _animationName = animationName;
         }
     }
 }

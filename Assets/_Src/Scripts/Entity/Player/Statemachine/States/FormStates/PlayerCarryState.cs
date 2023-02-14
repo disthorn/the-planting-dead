@@ -5,8 +5,14 @@
         public PlayerCarryState(
             EntityStatemachine statemachine,
             PlayerData data,
-            PlayerController controller,
-            string animationName
-        ) : base(statemachine, data, controller, animationName) { }
+            PlayerController controller
+        ) : base(statemachine, data, controller) { }
+
+        public override void Enter()
+        {
+            base.Enter();
+
+            _controller.Anim.runtimeAnimatorController = _controller.CarryAnim;
+        }
     }
 }
