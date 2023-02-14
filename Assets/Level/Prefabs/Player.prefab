@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 913799534300471574}
   - component: {fileID: 913799534300471576}
   - component: {fileID: 2977247730489615885}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -54,6 +54,8 @@ MonoBehaviour:
   velocity: {x: 0, y: 0}
   _currentState: 
   _currentFormState: 
+  isTransitioning: 0
+  canFlip: 0
   _ghostAnimator: {fileID: 9100000, guid: 98c28609b40b6ef4c94064ca4aa820aa, type: 2}
   _robotAnimator: {fileID: 9100000, guid: aea3b8c952d37824891e83064f4a7449, type: 2}
   _data: {fileID: 11400000, guid: 4f45698d944d12649893856eb8415087, type: 2}
@@ -72,6 +74,18 @@ MonoBehaviour:
   bc: {fileID: 913799534300471581}
   _horizontalRayCount: 8
   _verticalRayCount: 4
+  Coll:
+    faceDir: 0
+    below: 0
+    above: 0
+    left: 0
+    right: 0
+    climbingSlope: 0
+    descendingSlope: 0
+    slopeAngle: 0
+    slopeAngleOld: 0
+    slopeNormal: {x: 0, y: 0}
+    velocityOld: {x: 0, y: 0}
   _collisionMask:
     serializedVersion: 2
     m_Bits: 8
@@ -178,7 +192,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: -0.12503242}
+  m_Offset: {x: -0.030165508, y: -0.12503242}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -189,7 +203,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1, y: 1.7499352}
+  m_Size: {x: 0.56273055, y: 1.7499352}
   m_EdgeRadius: 0
 --- !u!114 &913799534300471574
 MonoBehaviour:

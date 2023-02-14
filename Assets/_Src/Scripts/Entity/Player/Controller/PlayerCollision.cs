@@ -230,6 +230,7 @@ namespace Brackeys9.Entity.Player
             //return hit && hit.collider.CompareTag("Robot");
         }
 
+        [System.Serializable]
         public struct CollisionInfo
         {
             public int faceDir;
@@ -246,8 +247,6 @@ namespace Brackeys9.Entity.Player
                 slopeAngleOld;
             public Vector2 slopeNormal;
             public Vector2 velocityOld;
-
-            public bool fallingThroughPlatform;
 
             public void Reset()
             {

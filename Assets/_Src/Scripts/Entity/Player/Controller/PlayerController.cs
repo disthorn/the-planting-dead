@@ -1,3 +1,4 @@
+using System.Collections;
 using Brackeys9.Entity.Player.Input;
 using UnityEngine;
 
@@ -11,6 +12,10 @@ namespace Brackeys9.Entity.Player
         [SerializeField]
         private string _currentFormState;
 
+        public bool isTransitioning;
+
+        public bool canFlip;
+
         public PlayerData Data
         {
             get => _data;
@@ -23,7 +28,7 @@ namespace Brackeys9.Entity.Player
         public PlayerRobotState RobotState { get; private set; }
         public PlayerCarryState CarryState { get; private set; }
 
-        public PlayerRobotStartState RobotStartState { get; private set; }
+        public PlayerGhostExitState GhostExitState { get; private set; }
         public PlayerRobotExitState RobotExitState { get; private set; }
 
         public PlayerIdleState IdleState { get; private set; }
@@ -84,7 +89,7 @@ namespace Brackeys9.Entity.Player
             if (velocity.y < 0)
                 Coll.DescendSlope(ref velocity);
 
-            if (velocity.x != 0)
+            if (Mathf.Abs(velocity.x) > 0.01f)
                 Coll.Coll.faceDir = (int)Mathf.Sign(velocity.x);
 
             Coll.HorizontalCollision(ref velocity);
@@ -99,6 +104,9 @@ namespace Brackeys9.Entity.Player
         {
             base.FixedUpdate();
 
+            //if (isTransitioning)
+            //    return;
+
             ApplyGravity();
 
             Move(velocity * Time.fixedDeltaTime);
@@ -110,9 +118,16 @@ namespace Brackeys9.Entity.Player
         {
             base.Update();
 
+            if (isTransitioning)
+            {
+                SetVelocityZero();
+            }
+
             HangTime();
 
             CalculateGravity();
+
+            CanFlip();
 
             Flip();
 
@@ -180,6 +195,9 @@ namespace Brackeys9.Entity.Player
 
         private void Flip()
         {
+            if (!canFlip)
+                return;
+
             Sprite.flipX = Coll.Coll.faceDir switch
             {
                 1 => false,
@@ -199,7 +217,7 @@ namespace Brackeys9.Entity.Player
             InAirState = new PlayerInAirState(Statemachine, Data, this, "PlayerInAir");
             JumpState = new PlayerJumpState(Statemachine, Data, this, "PlayerJump");
 
-            RobotStartState = new PlayerRobotStartState(Statemachine, Data, this, "PlayerJump");
+            GhostExitState = new PlayerGhostExitState(Statemachine, Data, this, "PlayerJump");
             RobotExitState = new PlayerRobotExitState(Statemachine, Data, this, "PlayerJump");
         }
 
@@ -207,15 +225,60 @@ namespace Brackeys9.Entity.Player
         {
             FormStatemachine.ChangeState(RobotState);
             Statemachine.ChangeState(IdleState);
+
+            isTransitioning = false;
         }
 
         public void ToGhost()
         {
+            SetVelocityZero();
+
+            GhostState.Robot.position = transform.position;
+            var sprite = GhostState.Robot.GetComponent<SpriteRenderer>();
+            sprite.flipX = Coll.Coll.faceDir != 1;
+            sprite.enabled = true;
+
+            GhostState.Robot.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
+
+            GhostState.NullRobot();
+
             Anim.StopPlayback();
             Anim.runtimeAnimatorController = GhostAnim;
 
             FormStatemachine.ChangeState(GhostState);
             Statemachine.ChangeState(IdleState);
+
+            isTransitioning = false;
+        }
+
+        public void EnterRobot()
+        {
+            transform.position = GhostState.RobotPos;
+            SetVelocityZero();
+
+            var sprite = GhostState.Robot.GetComponent<SpriteRenderer>();
+            sprite.enabled = false;
+
+            GhostState.Robot.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Static;
+
+            Anim.Play("RobotStart");
+        }
+
+        public void Die()
+        {
+            Debug.Log("You died! Please add proper death thank you!");
+        }
+
+        public void CanFlip()
+        {
+            if (Anim.CurrentClipName() == "GhostTurn" || Anim.CurrentClipName() == "RobotTurn")
+            {
+                canFlip = false;
+            }
+            else
+            {
+                canFlip = true;
+            }
         }
     }
 }

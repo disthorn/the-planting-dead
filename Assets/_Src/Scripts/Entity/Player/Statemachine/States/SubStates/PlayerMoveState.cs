@@ -1,4 +1,6 @@
-﻿namespace Brackeys9.Entity.Player
+﻿using UnityEngine;
+
+namespace Brackeys9.Entity.Player
 {
     public class PlayerMoveState : PlayerGroundedState
     {
@@ -21,6 +23,35 @@
 
                 case PlayerRobotState:
                     _controller.Anim.Play("RobotMove");
+                    break;
+            }
+        }
+
+        public override void LogicUpdate()
+        {
+            base.LogicUpdate();
+
+            Turn();
+        }
+
+        private void Turn()
+        {
+            if (_controller.Input.InputX == 0 || !(Mathf.Abs(_controller.velocity.x) > 0.01f))
+                return;
+
+            if (
+                (int)Mathf.Sign(_controller.Input.InputX) == (int)Mathf.Sign(_controller.velocity.x)
+            )
+                return;
+
+            switch (_controller.FormStatemachine.State)
+            {
+                case PlayerGhostState:
+                    _controller.Anim.Play("GhostTurn");
+                    break;
+
+                case PlayerRobotState:
+                    _controller.Anim.Play("RobotTurn");
                     break;
             }
         }

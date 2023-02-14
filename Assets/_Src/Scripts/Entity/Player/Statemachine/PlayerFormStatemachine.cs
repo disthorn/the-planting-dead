@@ -28,10 +28,13 @@ namespace Brackeys9.Entity.Player
                 case PlayerGhostState:
                     if (_controller.GhostState.IsNextToRobot)
                     {
-                        if (_input.InteractInput)
+                        if (
+                            _input.InteractInput
+                            && _controller.Statemachine.State != _controller.GhostExitState
+                        )
                         {
                             _input.SetInteractInputFalse();
-                            _controller.Statemachine.ChangeState(_controller.RobotStartState);
+                            _controller.Statemachine.ChangeState(_controller.GhostExitState);
                             //ChangeState(_controller.RobotState);
                         }
                     }
