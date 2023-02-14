@@ -23,12 +23,33 @@ namespace Brackeys9.Entity.Player
         public PlayerRobotState RobotState { get; private set; }
         public PlayerCarryState CarryState { get; private set; }
 
+        public PlayerRobotStartState RobotStartState { get; private set; }
+        public PlayerRobotExitState RobotExitState { get; private set; }
+
         public PlayerIdleState IdleState { get; private set; }
         public PlayerMoveState MoveState { get; private set; }
         public PlayerInAirState InAirState { get; private set; }
         public PlayerJumpState JumpState { get; private set; }
 
         public SpriteRenderer Sprite { get; private set; }
+
+        public Animator Anim { get; private set; }
+
+        public RuntimeAnimatorController RobotAnim
+        {
+            get => _robotAnimator;
+        }
+
+        public RuntimeAnimatorController GhostAnim
+        {
+            get => _ghostAnimator;
+        }
+
+        [SerializeField]
+        private RuntimeAnimatorController _ghostAnimator;
+
+        [SerializeField]
+        private RuntimeAnimatorController _robotAnimator;
 
         [SerializeField]
         private PlayerData _data;
@@ -43,6 +64,7 @@ namespace Brackeys9.Entity.Player
             Coll = GetComponent<PlayerCollision>();
             Input = GetComponent<PlayerInputHandler>();
             Sprite = GetComponent<SpriteRenderer>();
+            Anim = GetComponent<Animator>();
 
             InitializeStates();
 
@@ -176,6 +198,24 @@ namespace Brackeys9.Entity.Player
             MoveState = new PlayerMoveState(Statemachine, Data, this, "PlayerMove");
             InAirState = new PlayerInAirState(Statemachine, Data, this, "PlayerInAir");
             JumpState = new PlayerJumpState(Statemachine, Data, this, "PlayerJump");
+
+            RobotStartState = new PlayerRobotStartState(Statemachine, Data, this, "PlayerJump");
+            RobotExitState = new PlayerRobotExitState(Statemachine, Data, this, "PlayerJump");
+        }
+
+        public void ToRobot()
+        {
+            FormStatemachine.ChangeState(RobotState);
+            Statemachine.ChangeState(IdleState);
+        }
+
+        public void ToGhost()
+        {
+            Anim.StopPlayback();
+            Anim.runtimeAnimatorController = GhostAnim;
+
+            FormStatemachine.ChangeState(GhostState);
+            Statemachine.ChangeState(IdleState);
         }
     }
 }

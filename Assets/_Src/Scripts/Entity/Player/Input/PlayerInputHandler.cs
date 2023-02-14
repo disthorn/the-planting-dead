@@ -11,16 +11,18 @@ namespace Brackeys9.Entity.Player.Input
 
         public bool JumpInput { get; private set; }
 
-        // public bool JumpInputStop { get; private set; }
+        public bool JumpInputStop { get; private set; }
 
-        // private const float _jumpInputHoldTime = 0.07f;
-        //
-        // private float _jumpInputStartTime;
+        public bool InteractInput { get; private set; }
 
-        // private void Update()
-        // {
-        //     CheckJumpInputHoldTime();
-        // }
+        private const float _jumpInputHoldTime = 0.07f;
+
+        private float _jumpInputStartTime;
+
+        private void Update()
+        {
+            CheckJumpInputHoldTime();
+        }
 
         public void OnMoveInput(InputAction.CallbackContext context)
         {
@@ -30,32 +32,42 @@ namespace Brackeys9.Entity.Player.Input
             InputY = Mathf.RoundToInt(MoveInput.y);
         }
 
+        public void OnInteractInput(InputAction.CallbackContext context)
+        {
+            if (context.started)
+            {
+                InteractInput = true;
+            }
+        }
+
         public void OnJumpInput(InputAction.CallbackContext context)
         {
             if (context.started)
             {
                 JumpInput = true;
-                // JumpInputStop = false;
-                // _jumpInputStartTime = Time.time;
+                JumpInputStop = false;
+                _jumpInputStartTime = Time.time;
             }
 
-            // if (context.canceled)
-            // {
-            //     JumpInputStop = true;
-            // }
+            if (context.canceled)
+            {
+                JumpInputStop = true;
+            }
         }
 
         public void SetJumpInputFalse() => JumpInput = false;
 
-        // public void SetJumpInputStopFalse() => JumpInputStop = false;
+        public void SetInteractInputFalse() => InteractInput = false;
 
-        // private void CheckJumpInputHoldTime()
-        // {
-        //     if (Time.time >= _jumpInputStartTime + _jumpInputHoldTime)
-        //     {
-        //         JumpInput = false;
-        //     }
-        // }
+        public void SetJumpInputStopFalse() => JumpInputStop = false;
+
+        private void CheckJumpInputHoldTime()
+        {
+            if (Time.time >= _jumpInputStartTime + _jumpInputHoldTime)
+            {
+                JumpInput = false;
+            }
+        }
 
         public void On1Press(InputAction.CallbackContext context) =>
             QualitySettings.vSyncCount = QualitySettings.vSyncCount == 0 ? 1 : 0;
@@ -67,6 +79,6 @@ namespace Brackeys9.Entity.Player.Input
             Application.targetFrameRate = 60;
 
         public void On4Press(InputAction.CallbackContext context) =>
-            Application.targetFrameRate = int.MaxValue;
+            Application.targetFrameRate = 144;
     }
 }

@@ -12,7 +12,7 @@ namespace Brackeys9.Entity
             State.Enter();
         }
 
-        protected void ChangeState(EntityState newState)
+        public void ChangeState(EntityState newState)
         {
             State.Exit();
             State = newState;

@@ -18,5 +18,45 @@ namespace Brackeys9.Entity.Player
             _collision = collision;
             _input = input;
         }
+
+        public override void TransitionBetweenStates()
+        {
+            base.TransitionBetweenStates();
+
+            switch (State)
+            {
+                case PlayerGhostState:
+                    if (_controller.GhostState.IsNextToRobot)
+                    {
+                        if (_input.InteractInput)
+                        {
+                            _input.SetInteractInputFalse();
+                            _controller.Statemachine.ChangeState(_controller.RobotStartState);
+                            //ChangeState(_controller.RobotState);
+                        }
+                    }
+                    else
+                    {
+                        if (_input.InteractInput)
+                        {
+                            _input.SetInteractInputFalse();
+                        }
+                    }
+
+                    break;
+
+                case PlayerRobotState:
+                    if (_input.InteractInput)
+                    {
+                        _input.SetInteractInputFalse();
+                        _controller.Statemachine.ChangeState(_controller.RobotExitState);
+                        //ChangeState(_controller.GhostState);
+                    }
+                    break;
+
+                case PlayerCarryState:
+                    break;
+            }
+        }
     }
 }

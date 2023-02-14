@@ -23,19 +23,7 @@ namespace Brackeys9.Entity.Player
         public override void TransitionBetweenStates()
         {
             base.TransitionBetweenStates();
-
-            switch (_controller.FormStatemachine.State)
-            {
-                case PlayerGhostState:
-                    break;
-
-                case PlayerRobotState:
-                    break;
-
-                case PlayerCarryState:
-                    break;
-            }
-
+            
             switch (State)
             {
                 case PlayerGroundedState:

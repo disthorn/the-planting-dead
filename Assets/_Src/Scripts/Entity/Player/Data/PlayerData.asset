@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a45e9c5a3eb848b294b01f947b1f50a0, type: 3}
   m_Name: PlayerData
   m_EditorClassIdentifier: 
-  minJumpVelocity: 0
-  maxJumpVelocity: 0
-  hangTimeCounter: 0
-  velocitySmoothing: 0
+  minJumpVelocity: 6.6666665
+  maxJumpVelocity: 13.333333
+  hangTimeCounter: -1.7626821
+  moveSpeed: 6
+  gravity: -66.666664
+  velocitySmoothing: -2.0779397e-13

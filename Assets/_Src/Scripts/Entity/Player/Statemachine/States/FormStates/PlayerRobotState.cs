@@ -8,5 +8,12 @@
             PlayerController controller,
             string animationName
         ) : base(statemachine, data, controller, animationName) { }
+
+        public override void Enter()
+        {
+            base.Enter();
+
+            _controller.Anim.runtimeAnimatorController = _controller.RobotAnim;
+        }
     }
 }

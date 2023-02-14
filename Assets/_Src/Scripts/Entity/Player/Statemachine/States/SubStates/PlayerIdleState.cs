@@ -1,14 +1,80 @@
-﻿namespace Brackeys9.Entity.Player
+﻿using UnityEngine;
+
+namespace Brackeys9.Entity.Player
 {
     public class PlayerIdleState : PlayerGroundedState
     {
+        private bool _shouldLookAround;
+        private bool _shouldWonder;
+
+        private bool _shouldGlitch;
+        private bool _shouldShrug;
+
+        private float _minTime;
+        private float _maxTime;
+
         public PlayerIdleState(
             EntityStatemachine statemachine,
             PlayerData data,
             PlayerController controller,
             string animationName
         ) : base(statemachine, data, controller, animationName) { }
-        
-        
+
+        public override void Enter()
+        {
+            base.Enter();
+
+            _shouldLookAround = true;
+            _shouldWonder = true;
+
+            _shouldGlitch = true;
+            _shouldShrug = true;
+
+            _minTime = Random.Range(3f, 7f);
+            _maxTime = Random.Range(9f, 15f);
+
+            switch (_controller.FormStatemachine.State)
+            {
+                case PlayerGhostState:
+                    _controller.Anim.Play("GhostIdle");
+                    break;
+
+                case PlayerRobotState:
+                    _controller.Anim.Play("RobotIdle");
+                    break;
+            }
+        }
+
+        public override void LogicUpdate()
+        {
+            base.LogicUpdate();
+
+            if (_controller.FormStatemachine.State == _controller.GhostState)
+            {
+                if (Time.time - _startTime > _minTime && _shouldGlitch)
+                {
+                    _controller.Anim.Play("GhostIdle2");
+                    _shouldGlitch = false;
+                }
+                else if (Time.time - _startTime > _maxTime && _shouldShrug)
+                {
+                    _controller.Anim.Play("GhostIdle3");
+                    _shouldShrug = false;
+                }
+            }
+            else if (_controller.FormStatemachine.State == _controller.RobotState)
+            {
+                if (Time.time - _startTime > _minTime && _shouldLookAround)
+                {
+                    _controller.Anim.Play("RobotIdle2");
+                    _shouldLookAround = false;
+                }
+                else if (Time.time - _startTime > _maxTime && _shouldWonder)
+                {
+                    _controller.Anim.Play("RobotIdle3");
+                    _shouldWonder = false;
+                }
+            }
+        }
     }
 }

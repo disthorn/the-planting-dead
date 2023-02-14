@@ -42,7 +42,7 @@ namespace Brackeys9.Entity.Player
 
                 var slopeAngle = Vector2.Angle(hit.normal, Vector2.up);
 
-                if (i == 0)
+                if (i == 0 && slopeAngle <= 80f)
                 {
                     if (Coll.descendingSlope)
                     {
@@ -61,7 +61,7 @@ namespace Brackeys9.Entity.Player
                     velocity.x += distToSlope * dirX;
                 }
 
-                if (Coll.climbingSlope)
+                if (Coll.climbingSlope && !(slopeAngle > 80f))
                     continue;
 
                 velocity.x = (hit.distance - _skinWidth) * dirX;
@@ -190,7 +190,7 @@ namespace Brackeys9.Entity.Player
                 return;
 
             var slopeAngle = Vector2.Angle(hit.normal, Vector2.up);
-            if (slopeAngle == 0)
+            if (slopeAngle == 0 || !(slopeAngle <= 80f))
                 return;
 
             if ((int)Mathf.Sign(hit.normal.x) != dirX)
@@ -217,6 +217,17 @@ namespace Brackeys9.Entity.Player
             Coll.descendingSlope = true;
             Coll.below = true;
             Coll.slopeNormal = hit.normal;
+        }
+
+        public RaycastHit2D RobotRaycastHit()
+        {
+            var rayOrigin = new Vector2(
+                Coll.faceDir == 1 ? bc.bounds.max.x + 0.05f : bc.bounds.min.x - 0.05f,
+                bc.bounds.center.y - 0.1f
+            );
+            return Physics2D.Raycast(rayOrigin, Vector2.right * Coll.faceDir, 1f);
+
+            //return hit && hit.collider.CompareTag("Robot");
         }
 
         public struct CollisionInfo

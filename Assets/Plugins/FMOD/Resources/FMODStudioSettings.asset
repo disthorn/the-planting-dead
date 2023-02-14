@@ -429,7 +429,7 @@ MonoBehaviour:
   sourceProjectPath: Assets/Sound/FMOD/Brackeys9/Brackeys9.fspro
   sourceBankPath: Assets/Sound/FMOD/Brackeys9/Build
   sourceBankPathUnformatted: 
-  BankRefreshCooldown: 5
+  BankRefreshCooldown: 1
   ShowBankRefreshWindow: 1
   AutomaticEventLoading: 1
   BankLoadType: 0
@@ -450,7 +450,8 @@ MonoBehaviour:
   Plugins: []
   MasterBanks:
   - Master
-  Banks: []
+  Banks:
+  - SFX
   BanksToLoad: []
   LiveUpdatePort: 9264
   EnableMemoryTracking: 0
