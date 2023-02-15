@@ -33,21 +33,12 @@ namespace Brackeys9.Entity.Player
                             && _controller.Statemachine.State != _controller.GhostExitState
                         )
                         {
-                            // _input.SetInteractInputFalse();
-
                             if (_controller.isTransitioning)
                                 return;
 
                             _controller.Statemachine.ChangeState(_controller.GhostExitState);
                         }
                     }
-                    // else
-                    // {
-                    //     if (_input.InteractInput)
-                    //     {
-                    //         _input.SetInteractInputFalse();
-                    //     }
-                    // }
 
                     break;
 
@@ -59,8 +50,6 @@ namespace Brackeys9.Entity.Player
                             && _controller.Statemachine.State != _controller.RobotExitState
                         )
                         {
-                            // _input.SetJumpInputFalse();
-
                             if (_controller.isTransitioning)
                                 return;
 
@@ -70,8 +59,6 @@ namespace Brackeys9.Entity.Player
 
                     if (_input.InteractInput)
                     {
-                        // _input.SetInteractInputFalse();
-
                         if (_controller.isTransitioning)
                             return;
 
@@ -83,23 +70,25 @@ namespace Brackeys9.Entity.Player
                 case PlayerCarryState:
                     if (_input.JumpInput)
                     {
-                        // _input.SetJumpInputFalse();
-
                         if (_controller.isTransitioning)
                             return;
 
                         _controller.Statemachine.ChangeState(_controller.PlaceDownState);
                     }
-
-                    if (_input.InteractInput)
+                    else if (_input.InteractInput)
                     {
-                        // _input.SetInteractInputFalse();
-
                         if (_controller.isTransitioning)
                             return;
 
                         ChangeState(_controller.RobotState);
                         _controller.Statemachine.ChangeState(_controller.RobotExitState);
+                    }
+                    else if (_input.ThrowInput)
+                    {
+                        if (_controller.isTransitioning)
+                            return;
+
+                        ChangeState(_controller.ThrowState);
                     }
                     break;
             }

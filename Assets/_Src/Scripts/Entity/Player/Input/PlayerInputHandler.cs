@@ -5,7 +5,7 @@ namespace Brackeys9.Entity.Player.Input
 {
     public class PlayerInputHandler : MonoBehaviour
     {
-        public Vector2 MoveInput { get; private set; }
+        private Vector2 moveInput;
         public int InputX { get; private set; }
         public int InputY { get; private set; }
 
@@ -14,6 +14,8 @@ namespace Brackeys9.Entity.Player.Input
         public bool JumpInputStop { get; private set; }
 
         public bool InteractInput { get; private set; }
+
+        public bool ThrowInput { get; private set; }
 
         private const float _jumpInputHoldTime = 0.07f;
 
@@ -26,10 +28,10 @@ namespace Brackeys9.Entity.Player.Input
 
         public void OnMoveInput(InputAction.CallbackContext context)
         {
-            MoveInput = context.ReadValue<Vector2>();
+            moveInput = context.ReadValue<Vector2>();
 
-            InputX = Mathf.RoundToInt(MoveInput.x);
-            InputY = Mathf.RoundToInt(MoveInput.y);
+            InputX = Mathf.RoundToInt(moveInput.x);
+            InputY = Mathf.RoundToInt(moveInput.y);
         }
 
         public void OnInteractInput(InputAction.CallbackContext context)
@@ -38,7 +40,17 @@ namespace Brackeys9.Entity.Player.Input
             {
                 InteractInput = true;
 
-                Invoke(nameof(SetInteractInputFalse), 0.01f);
+                Invoke(nameof(SetInteractInputFalse), 0.005f);
+            }
+        }
+
+        public void OnThrowInput(InputAction.CallbackContext context)
+        {
+            if (context.started)
+            {
+                ThrowInput = true;
+
+                Invoke(nameof(SetThrowInputFalse), 0.005f);
             }
         }
 
@@ -62,6 +74,8 @@ namespace Brackeys9.Entity.Player.Input
         public void SetJumpInputFalse() => JumpInput = false;
 
         public void SetInteractInputFalse() => InteractInput = false;
+
+        public void SetThrowInputFalse() => ThrowInput = false;
 
         public void SetJumpInputStopFalse() => JumpInputStop = false;
 

@@ -1,4 +1,6 @@
-﻿namespace Brackeys9.Entity.Player
+﻿using UnityEngine;
+
+namespace Brackeys9.Entity.Player
 {
     public class PlayerCarryState : PlayerState
     {
@@ -12,6 +14,11 @@
         {
             base.Enter();
 
+            _controller.plant.GetComponent<SpriteRenderer>().sprite = _controller.plant
+                .GetComponent<Vegetable>()
+                .sprite;
+
+            _controller.plant.GetComponent<CircleCollider2D>().enabled = false;
             _controller.Anim.runtimeAnimatorController = _controller.CarryAnim;
             _controller.SetVelocityZero();
         }

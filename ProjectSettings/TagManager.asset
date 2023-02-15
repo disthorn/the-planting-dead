@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Robot
   - Vegetable
+  - Goal
   layers:
   - Default
   - TransparentFX

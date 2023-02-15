@@ -16,9 +16,6 @@ namespace Brackeys9.Entity.Player
 
             _controller.isTransitioning = true;
 
-            if (_controller.GhostState.Robot == null)
-                return;
-
             _controller.Anim.Play("RobotExit");
         }
     }

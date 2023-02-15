@@ -14,9 +14,6 @@
 
             _controller.isTransitioning = true;
 
-            if (_controller.GhostState.Robot == null)
-                return;
-
             _controller.Coll.Coll.faceDir = _controller.GhostState.IsRobotFlipped switch
             {
                 true => -1,

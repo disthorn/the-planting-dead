@@ -7,6 +7,9 @@ namespace Brackeys9.Entity.Player
 {
     public class PlayerController : EntityController<PlayerStatemachine, PlayerFormStatemachine>
     {
+        public Transform plant;
+        public Transform robot;
+
         [SerializeField]
         private string _currentState;
 
@@ -19,6 +22,9 @@ namespace Brackeys9.Entity.Player
 
         [SerializeField]
         private Vector2 _plantOffset;
+
+        [SerializeField]
+        private Vector2 _throwVelocity;
 
         public PlayerData Data
         {
@@ -36,6 +42,7 @@ namespace Brackeys9.Entity.Player
         public PlayerRobotExitState RobotExitState { get; private set; }
         public PlayerPlaceDownState PlaceDownState { get; private set; }
         public PlayerPickUpState PickUpState { get; private set; }
+        public PlayerThrowState ThrowState { get; private set; }
 
         public PlayerIdleState IdleState { get; private set; }
         public PlayerMoveState MoveState { get; private set; }
@@ -234,6 +241,7 @@ namespace Brackeys9.Entity.Player
             RobotExitState = new PlayerRobotExitState(Statemachine, Data, this);
             PickUpState = new PlayerPickUpState(Statemachine, Data, this);
             PlaceDownState = new PlayerPlaceDownState(Statemachine, Data, this);
+            ThrowState = new PlayerThrowState(Statemachine, Data, this);
         }
 
         public void ToRobot()
@@ -248,14 +256,13 @@ namespace Brackeys9.Entity.Player
         {
             SetVelocityZero();
 
-            GhostState.Robot.position = transform.position;
-            var sprite = GhostState.Robot.GetComponent<SpriteRenderer>();
+            robot.position = transform.position;
+            var sprite = robot.GetComponent<SpriteRenderer>();
             sprite.flipX = Coll.Coll.faceDir != 1;
             sprite.enabled = true;
 
-            GhostState.Robot.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
-
-            GhostState.NullRobot();
+            robot.GetComponent<BoxCollider2D>().enabled = true;
+            robot.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
 
             Anim.StopPlayback();
             Anim.runtimeAnimatorController = GhostAnim;
@@ -271,10 +278,11 @@ namespace Brackeys9.Entity.Player
             transform.position = GhostState.RobotPos;
             SetVelocityZero();
 
-            var sprite = GhostState.Robot.GetComponent<SpriteRenderer>();
+            var sprite = robot.GetComponent<SpriteRenderer>();
             sprite.enabled = false;
 
-            GhostState.Robot.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Static;
+            robot.GetComponent<BoxCollider2D>().enabled = false;
+            robot.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Static;
 
             Anim.Play("RobotStart");
         }
@@ -286,7 +294,6 @@ namespace Brackeys9.Entity.Player
 
         public void PickUp()
         {
-            // transform.position = RobotState.PlantPos;
             SetVelocityZero();
 
             FormStatemachine.ChangeState(CarryState);
@@ -304,18 +311,52 @@ namespace Brackeys9.Entity.Player
             var plantPosition =
                 position + new Vector3(_plantOffset.x * Coll.Coll.faceDir, _plantOffset.y);
 
-            RobotState.Plant.position = plantPosition;
+            plant.position = plantPosition;
 
             FormStatemachine.ChangeState(RobotState);
             Statemachine.ChangeState(IdleState);
 
-            var sprite = RobotState.Plant.GetComponent<SpriteRenderer>();
+            var sprite = plant.GetComponent<SpriteRenderer>();
             sprite.enabled = true;
 
-            RobotState.Plant.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
+            plant.GetComponent<CircleCollider2D>().enabled = true;
+            plant.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
 
             sprite.flipX = Coll.Coll.faceDir != 1;
-            RobotState.NullPlant();
+
+            isTransitioning = false;
+        }
+
+        public void AddForceToPlant()
+        {
+            var position = transform.position;
+
+            var plantPos = new Vector2(position.x + (0.2f * Coll.Coll.faceDir), position.y + 0.5f);
+
+            var sprite = plant.GetComponent<SpriteRenderer>();
+            sprite.enabled = true;
+
+            var rb = plant.GetComponent<Rigidbody2D>();
+
+            plant.position = plantPos;
+
+            plant.GetComponent<CircleCollider2D>().enabled = true;
+            rb.bodyType = RigidbodyType2D.Dynamic;
+            rb.velocity = Vector2.zero;
+            rb.AddForce(
+                new Vector2(_throwVelocity.x * Coll.Coll.faceDir, _throwVelocity.y),
+                ForceMode2D.Impulse
+            );
+
+            sprite.flipX = Coll.Coll.faceDir != 1;
+        }
+
+        public void Throw()
+        {
+            SetVelocityZero();
+
+            FormStatemachine.ChangeState(RobotState);
+            Statemachine.ChangeState(IdleState);
 
             isTransitioning = false;
         }

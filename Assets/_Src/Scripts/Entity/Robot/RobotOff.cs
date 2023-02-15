@@ -5,10 +5,13 @@ namespace Brackeys9.Entity
 {
     public class RobotOff : MonoBehaviour, IDestructable
     {
-        [SerializeField]
-        private RobotSpawner _spawner;
+        public Sprite highlightSprite;
+        public Sprite sprite;
 
         private SpriteRenderer _sprite;
+
+        [SerializeField]
+        private RobotSpawner _spawner;
 
         [SerializeField]
         private Vector2 _spawnPoint;

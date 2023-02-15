@@ -1,3 +1,5 @@
+using System;
+using Brackeys9.Entity.Player;
 using UnityEngine;
 
 namespace Brackeys9

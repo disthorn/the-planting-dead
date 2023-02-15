@@ -7,7 +7,6 @@ namespace Brackeys9.Entity.Player
         public bool IsNextToRobot { get; private set; }
         public bool IsRobotFlipped { get; private set; }
         public Vector2 RobotPos { get; private set; }
-        public Transform Robot { get; private set; }
 
         public PlayerGhostState(
             EntityStatemachine statemachine,
@@ -18,6 +17,10 @@ namespace Brackeys9.Entity.Player
         public override void Enter()
         {
             base.Enter();
+
+            _controller.plant.GetComponent<SpriteRenderer>().sprite = _controller.plant
+                .GetComponent<Vegetable>()
+                .sprite;
 
             _controller.Anim.runtimeAnimatorController = _controller.GhostAnim;
             _controller.SetVelocityZero();
@@ -32,17 +35,22 @@ namespace Brackeys9.Entity.Player
                 && _controller.Coll.RobotRaycastHit().collider.CompareTag("Robot");
 
             if (!IsNextToRobot)
+            {
+                _controller.robot.GetComponent<SpriteRenderer>().sprite = _controller.robot
+                    .GetComponent<RobotOff>()
+                    .sprite;
+
                 return;
+            }
 
-            Robot = _controller.Coll.RobotRaycastHit().transform;
+            _controller.robot = _controller.Coll.RobotRaycastHit().transform;
 
-            IsRobotFlipped = Robot.GetComponent<SpriteRenderer>().flipX;
-            RobotPos = Robot.position;
-        }
+            _controller.robot.GetComponent<SpriteRenderer>().sprite = _controller.robot
+                .GetComponent<RobotOff>()
+                .highlightSprite;
 
-        public void NullRobot()
-        {
-            Robot = null;
+            IsRobotFlipped = _controller.robot.GetComponent<SpriteRenderer>().flipX;
+            RobotPos = _controller.robot.position;
         }
     }
 }

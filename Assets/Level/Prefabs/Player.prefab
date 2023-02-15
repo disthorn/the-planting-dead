@@ -52,11 +52,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   velocity: {x: 0, y: 0}
+  plant: {fileID: 0}
   _currentState: 
   _currentFormState: 
   isTransitioning: 0
   canFlip: 0
   _plantOffset: {x: 0.5, y: -0.5}
+  _throwVelocity: {x: 8, y: 15}
   _ghostAnimator: {fileID: 9100000, guid: 98c28609b40b6ef4c94064ca4aa820aa, type: 2}
   _robotAnimator: {fileID: 9100000, guid: aea3b8c952d37824891e83064f4a7449, type: 2}
   _carryAnimator: {fileID: 9100000, guid: a1375cc10c33f7d4f90261f10b777cd9, type: 2}
@@ -391,6 +393,23 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 640d7f33-1602-46e4-9b0e-b8bec220ad8a
     m_ActionName: Player/Interact[/Keyboard/x,/Keyboard/k]
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 913799534300471576}
+        m_TargetAssemblyTypeName: Brackeys9.Entity.Player.Input.PlayerInputHandler,
+          Assembly-CSharp
+        m_MethodName: OnThrowInput
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: ebc9e085-a74c-4c7f-92f0-1c8a7d6b6c2c
+    m_ActionName: Player/Throw[/Keyboard/z,/Keyboard/l]
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
@@ -418,7 +437,7 @@ Animator:
   m_GameObject: {fileID: 913799534300471575}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 98c28609b40b6ef4c94064ca4aa820aa, type: 2}
+  m_Controller: {fileID: 9100000, guid: a1375cc10c33f7d4f90261f10b777cd9, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

@@ -6,7 +6,6 @@ namespace Brackeys9.Entity.Player
     {
         public bool IsNextToPlant { get; private set; }
         public Vector2 PlantPos { get; private set; }
-        public Transform Plant { get; private set; }
 
         public PlayerRobotState(
             EntityStatemachine statemachine,
@@ -32,33 +31,18 @@ namespace Brackeys9.Entity.Player
 
             if (!IsNextToPlant)
             {
-                if (Plant == null)
-                {
-                    return;
-                }
-                else
-                {
-                    Plant.GetComponent<SpriteRenderer>().sprite = Plant
-                        .GetComponent<Vegetable>()
-                        .sprite;
+                _controller.plant.GetComponent<SpriteRenderer>().sprite = _controller.plant
+                    .GetComponent<Vegetable>()
+                    .sprite;
 
-                    NullPlant();
-                }
                 return;
             }
 
-            Plant = _controller.Coll.PlantRaycastHit().transform;
+            PlantPos = _controller.plant.position;
 
-            PlantPos = Plant.position;
-
-            Plant.GetComponent<SpriteRenderer>().sprite = Plant
+            _controller.plant.GetComponent<SpriteRenderer>().sprite = _controller.plant
                 .GetComponent<Vegetable>()
                 .highlightSprite;
-        }
-
-        public void NullPlant()
-        {
-            Plant = null;
         }
     }
 }

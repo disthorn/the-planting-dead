@@ -16,11 +16,10 @@ namespace Brackeys9.Entity.Player
 
             _controller.isTransitioning = true;
 
-            var sprite = _controller.RobotState.Plant.GetComponent<SpriteRenderer>();
+            var sprite = _controller.plant.GetComponent<SpriteRenderer>();
             sprite.enabled = false;
 
-            _controller.RobotState.Plant.GetComponent<Rigidbody2D>().bodyType =
-                RigidbodyType2D.Static;
+            _controller.plant.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Static;
 
             _controller.Anim.Play("RobotPickup");
         }
