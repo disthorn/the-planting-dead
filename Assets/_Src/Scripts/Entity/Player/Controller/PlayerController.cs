@@ -302,7 +302,11 @@ namespace Brackeys9.Entity.Player
 
         private void CanFlip()
         {
-            if (Anim.CurrentClipName() == "GhostTurn" || Anim.CurrentClipName() == "RobotTurn")
+            if (
+                Anim.CurrentClipName() == "GhostTurn"
+                || Anim.CurrentClipName() == "RobotTurn"
+                || Anim.CurrentClipName() == "CarryTurn"
+            )
             {
                 canFlip = false;
             }

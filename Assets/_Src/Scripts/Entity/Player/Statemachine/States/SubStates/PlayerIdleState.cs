@@ -10,6 +10,8 @@ namespace Brackeys9.Entity.Player
         private bool _shouldGlitch;
         private bool _shouldShrug;
 
+        private bool _shouldBall;
+
         private float _minTime;
         private float _maxTime;
 
@@ -28,6 +30,8 @@ namespace Brackeys9.Entity.Player
 
             _shouldGlitch = true;
             _shouldShrug = true;
+
+            _shouldBall = true;
 
             _minTime = Random.Range(3f, 7f);
             _maxTime = Random.Range(9f, 15f);
@@ -76,6 +80,21 @@ namespace Brackeys9.Entity.Player
                 {
                     _controller.Anim.Play("RobotIdle3");
                     _shouldWonder = false;
+                }
+            }
+            else if (_controller.FormStatemachine.State == _controller.CarryState)
+            {
+                // if (
+                //     Time.time - _startTime > _minTime /*&& _shouldLookAround*/
+                // )
+                // {
+                //     // _controller.Anim.Play("RobotIdle2");
+                //     // _shouldLookAround = false;
+                // }
+                if (Time.time - _startTime > _maxTime && _shouldBall)
+                {
+                    _controller.Anim.Play("CarryIdle3");
+                    _shouldBall = false;
                 }
             }
         }

@@ -56,6 +56,10 @@ namespace Brackeys9.Entity.Player
                 case PlayerRobotState:
                     _controller.Anim.Play("RobotTurn");
                     break;
+
+                case PlayerCarryState:
+                    _controller.Anim.Play("CarryTurn");
+                    break;
             }
         }
     }
