@@ -7,22 +7,22 @@ namespace Brackeys9
 {
     public class Death : MonoBehaviour
     {
-        private List<GameObject> _robotsToKill = new List<GameObject>();
+        private List<GameObject> _objectsToKill = new List<GameObject>();
 
         private List<GameObject> _playersToKill = new List<GameObject>();
 
         private void OnTriggerEnter2D(Collider2D col)
         {
-            if (col.CompareTag("Robot"))
+            if (col.CompareTag("Robot") || col.CompareTag("Vegetable"))
             {
-                _robotsToKill.Add(col.gameObject);
+                _objectsToKill.Add(col.gameObject);
 
-                foreach (var robot in _robotsToKill)
+                foreach (var objectToKill in _objectsToKill)
                 {
-                    robot.GetComponent<RobotOff>().Destroy();
+                    objectToKill.GetComponent<IDestructable>().Destroy();
                 }
 
-                _robotsToKill.Remove(col.gameObject);
+                _objectsToKill.Remove(col.gameObject);
             }
             else if (col.CompareTag("Player"))
             {

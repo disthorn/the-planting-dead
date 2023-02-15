@@ -37,6 +37,8 @@ namespace Brackeys9.Entity.Player.Input
             if (context.started)
             {
                 InteractInput = true;
+
+                Invoke(nameof(SetInteractInputFalse), 0.01f);
             }
         }
 
@@ -47,11 +49,13 @@ namespace Brackeys9.Entity.Player.Input
                 JumpInput = true;
                 JumpInputStop = false;
                 _jumpInputStartTime = Time.time;
+                Invoke(nameof(SetJumpInputFalse), 0.005f);
             }
 
             if (context.canceled)
             {
                 JumpInputStop = true;
+                Invoke(nameof(SetJumpInputStopFalse), 0.005f);
             }
         }
 

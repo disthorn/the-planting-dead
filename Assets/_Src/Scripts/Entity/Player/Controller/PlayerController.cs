@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using Brackeys9.Entity.Player.Input;
 using UnityEngine;
@@ -15,6 +16,9 @@ namespace Brackeys9.Entity.Player
         public bool isTransitioning;
 
         public bool canFlip;
+
+        [SerializeField]
+        private Vector2 _plantOffset;
 
         public PlayerData Data
         {
@@ -282,6 +286,7 @@ namespace Brackeys9.Entity.Player
 
         public void PickUp()
         {
+            // transform.position = RobotState.PlantPos;
             SetVelocityZero();
 
             FormStatemachine.ChangeState(CarryState);
@@ -294,8 +299,23 @@ namespace Brackeys9.Entity.Player
         {
             SetVelocityZero();
 
+            var position = transform.position;
+
+            var plantPosition =
+                position + new Vector3(_plantOffset.x * Coll.Coll.faceDir, _plantOffset.y);
+
+            RobotState.Plant.position = plantPosition;
+
             FormStatemachine.ChangeState(RobotState);
             Statemachine.ChangeState(IdleState);
+
+            var sprite = RobotState.Plant.GetComponent<SpriteRenderer>();
+            sprite.enabled = true;
+
+            RobotState.Plant.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
+
+            sprite.flipX = Coll.Coll.faceDir != 1;
+            RobotState.NullPlant();
 
             isTransitioning = false;
         }
@@ -314,6 +334,19 @@ namespace Brackeys9.Entity.Player
             {
                 canFlip = true;
             }
+        }
+
+        private void OnDrawGizmos()
+        {
+            if (Coll == null)
+                return;
+
+            Gizmos.color = Color.cyan;
+            Gizmos.DrawCube(
+                transform.position
+                    + new Vector3(_plantOffset.x * Coll.Coll.faceDir, _plantOffset.y),
+                new Vector3(0.2f, 0.2f, 0.2f)
+            );
         }
     }
 }

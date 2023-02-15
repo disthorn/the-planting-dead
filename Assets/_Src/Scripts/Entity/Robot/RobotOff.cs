@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Brackeys9.Entity
 {
-    public class RobotOff : MonoBehaviour
+    public class RobotOff : MonoBehaviour, IDestructable
     {
         [SerializeField]
         private RobotSpawner _spawner;
@@ -30,13 +30,20 @@ namespace Brackeys9.Entity
             Respawn();
         }
 
-        private void Respawn()
+        public void Respawn()
         {
             if (_spawner == null)
                 return;
 
             _sprite.flipX = _spawner.isFacingLeft;
             transform.position = _spawnPoint;
+            _sprite.enabled = false;
+            _spawner.SpawnAnimation();
+        }
+
+        private void SetVisible()
+        {
+            _sprite.enabled = true;
         }
     }
 }

@@ -33,48 +33,57 @@ namespace Brackeys9.Entity.Player
                             && _controller.Statemachine.State != _controller.GhostExitState
                         )
                         {
+                            // _input.SetInteractInputFalse();
+
                             if (_controller.isTransitioning)
                                 return;
 
-                            _input.SetInteractInputFalse();
                             _controller.Statemachine.ChangeState(_controller.GhostExitState);
                         }
                     }
-                    else
-                    {
-                        if (_input.InteractInput)
-                        {
-                            _input.SetInteractInputFalse();
-                        }
-                    }
+                    // else
+                    // {
+                    //     if (_input.InteractInput)
+                    //     {
+                    //         _input.SetInteractInputFalse();
+                    //     }
+                    // }
 
                     break;
 
                 case PlayerRobotState:
+                    if (_controller.RobotState.IsNextToPlant)
+                    {
+                        if (
+                            _input.JumpInput
+                            && _controller.Statemachine.State != _controller.RobotExitState
+                        )
+                        {
+                            // _input.SetJumpInputFalse();
+
+                            if (_controller.isTransitioning)
+                                return;
+
+                            _controller.Statemachine.ChangeState(_controller.PickUpState);
+                        }
+                    }
+
                     if (_input.InteractInput)
                     {
-                        _input.SetInteractInputFalse();
+                        // _input.SetInteractInputFalse();
 
                         if (_controller.isTransitioning)
                             return;
 
                         _controller.Statemachine.ChangeState(_controller.RobotExitState);
                     }
-                    else if (_input.JumpInput)
-                    {
-                        _input.SetJumpInputFalse();
 
-                        if (_controller.isTransitioning)
-                            return;
-
-                        _controller.Statemachine.ChangeState(_controller.PickUpState);
-                    }
                     break;
 
                 case PlayerCarryState:
                     if (_input.JumpInput)
                     {
-                        _input.SetJumpInputFalse();
+                        // _input.SetJumpInputFalse();
 
                         if (_controller.isTransitioning)
                             return;
@@ -84,7 +93,7 @@ namespace Brackeys9.Entity.Player
 
                     if (_input.InteractInput)
                     {
-                        _input.SetInteractInputFalse();
+                        // _input.SetInteractInputFalse();
 
                         if (_controller.isTransitioning)
                             return;

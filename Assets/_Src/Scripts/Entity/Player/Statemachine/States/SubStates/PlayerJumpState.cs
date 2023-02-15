@@ -12,8 +12,6 @@
         {
             base.Enter();
 
-            _controller.Input.SetJumpInputFalse();
-
             _controller.SetVelocityY(_data.maxJumpVelocity);
 
             isAbilityDone = true;

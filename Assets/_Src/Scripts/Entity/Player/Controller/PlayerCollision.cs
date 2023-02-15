@@ -226,8 +226,15 @@ namespace Brackeys9.Entity.Player
                 bc.bounds.center.y - 0.1f
             );
             return Physics2D.Raycast(rayOrigin, Vector2.right * Coll.faceDir, 1f);
+        }
 
-            //return hit && hit.collider.CompareTag("Robot");
+        public RaycastHit2D PlantRaycastHit()
+        {
+            var rayOrigin = new Vector2(
+                Coll.faceDir == 1 ? bc.bounds.max.x + 0.05f : bc.bounds.min.x - 0.05f,
+                bc.bounds.center.y - 0.2f
+            );
+            return Physics2D.Raycast(rayOrigin, Vector2.right * Coll.faceDir, 0.3f);
         }
 
         [System.Serializable]

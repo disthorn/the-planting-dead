@@ -13,6 +13,7 @@
             base.Enter();
 
             _controller.Anim.runtimeAnimatorController = _controller.CarryAnim;
+            _controller.SetVelocityZero();
         }
     }
 }

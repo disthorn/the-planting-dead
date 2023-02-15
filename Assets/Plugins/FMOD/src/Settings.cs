@@ -13,6 +13,7 @@ using UnityEditor.Build.Reporting;
 #endif
 
 [assembly: InternalsVisibleTo("FMODUnityEditor")]
+
 namespace FMODUnity
 {
     [Serializable]
@@ -200,7 +201,8 @@ namespace FMODUnity
         public bool EnableErrorCallback = false;
 
         [SerializeField]
-        internal SharedLibraryUpdateStages SharedLibraryUpdateStage = SharedLibraryUpdateStages.Start;
+        internal SharedLibraryUpdateStages SharedLibraryUpdateStage =
+            SharedLibraryUpdateStages.Start;
 
         [SerializeField]
         internal double SharedLibraryTimeSinceStart = 0.0;
@@ -221,7 +223,8 @@ namespace FMODUnity
         public List<Platform> Platforms = new List<Platform>();
 
         // This is used to find the platform that matches the current Unity runtime platform.
-        internal Dictionary<RuntimePlatform, List<Platform>> PlatformForRuntimePlatform = new Dictionary<RuntimePlatform, List<Platform>>();
+        internal Dictionary<RuntimePlatform, List<Platform>> PlatformForRuntimePlatform =
+            new Dictionary<RuntimePlatform, List<Platform>>();
 
         // Default platform settings.
         [NonSerialized]
@@ -268,7 +271,9 @@ namespace FMODUnity
 
                 if (instance == null)
                 {
-                    RuntimeUtils.DebugLog("[FMOD] Cannot find integration settings, creating default settings");
+                    RuntimeUtils.DebugLog(
+                        "[FMOD] Cannot find integration settings, creating default settings"
+                    );
                     instance = CreateInstance<Settings>();
                     instance.name = "FMOD Studio Integration Settings";
                     instance.CurrentVersion = FMOD.VERSION.number;
@@ -282,8 +287,10 @@ namespace FMODUnity
                     else
                     {
                         // editorSettings is populated via the static constructor of FMODUnity.EditorSettings when in the Unity editor.
-                        RuntimeUtils.DebugLogError("[FMOD] Attempted to instantiate Settings before EditorSettings was populated. " +
-                            "Ensure that Settings.Instance is not being called from an InitializeOnLoad method or class.");
+                        RuntimeUtils.DebugLogError(
+                            "[FMOD] Attempted to instantiate Settings before EditorSettings was populated. "
+                                + "Ensure that Settings.Instance is not being called from an InitializeOnLoad method or class."
+                        );
                     }
 #endif
                 }
@@ -294,38 +301,20 @@ namespace FMODUnity
 
         internal static IEditorSettings EditorSettings
         {
-            get
-            {
-                return editorSettings;
-            }
-            set
-            {
-                editorSettings = value;
-            }
+            get { return editorSettings; }
+            set { editorSettings = value; }
         }
 
         public string SourceProjectPath
         {
-            get
-            {
-                return sourceProjectPath;
-            }
-            set
-            {
-                sourceProjectPath = value;
-            }
+            get { return sourceProjectPath; }
+            set { sourceProjectPath = value; }
         }
 
         public string SourceBankPath
         {
-            get
-            {
-                return sourceBankPath;
-            }
-            set
-            {
-                sourceBankPath = value;
-            }
+            get { return sourceBankPath; }
+            set { sourceBankPath = value; }
         }
 
         internal string TargetPath
@@ -344,7 +333,7 @@ namespace FMODUnity
                     }
                 }
                 else
-                { 
+                {
                     if (string.IsNullOrEmpty(TargetBankFolder))
                     {
                         return Application.streamingAssetsPath;
@@ -377,7 +366,7 @@ namespace FMODUnity
                     TargetAssetPath = value;
                 }
                 else
-                { 
+                {
                     TargetBankFolder = value;
                 }
             }
@@ -413,7 +402,9 @@ namespace FMODUnity
         {
             if (PlatformExists(platform.Identifier))
             {
-                throw new ArgumentException(string.Format("Duplicate platform identifier: {0}", platform.Identifier));
+                throw new ArgumentException(
+                    string.Format("Duplicate platform identifier: {0}", platform.Identifier)
+                );
             }
 
             Platforms.Add(platform);
@@ -535,10 +526,13 @@ namespace FMODUnity
         // [InitializeOnLoad] and calling this function from a static constructor.
         internal static void AddPlatformTemplate<T>(string identifier) where T : Platform
         {
-            PlatformTemplates.Add(new PlatformTemplate() {
+            PlatformTemplates.Add(
+                new PlatformTemplate()
+                {
                     Identifier = identifier,
                     CreateInstance = () => CreatePlatformInstance<T>(identifier)
-                });
+                }
+            );
         }
 
         private static Platform CreatePlatformInstance<T>(string identifier) where T : Platform
@@ -574,7 +568,9 @@ namespace FMODUnity
             PopulatePlatformsFromAsset();
 
             DefaultPlatform = Platforms.FirstOrDefault(platform => platform is PlatformDefault);
-            PlayInEditorPlatform = Platforms.FirstOrDefault(platform => platform is PlatformPlayInEditor);
+            PlayInEditorPlatform = Platforms.FirstOrDefault(
+                platform => platform is PlatformPlayInEditor
+            );
 
 #if UNITY_EDITOR
             if (editorSettings != null)
@@ -582,19 +578,45 @@ namespace FMODUnity
                 if (switchSettingsMigration == false)
                 {
                     // Create Switch settings from the legacy Mobile settings, if they exist
-                    Legacy.CopySetting(LiveUpdateSettings, Legacy.Platform.Mobile, Legacy.Platform.Switch);
-                    Legacy.CopySetting(OverlaySettings, Legacy.Platform.Mobile, Legacy.Platform.Switch);
+                    Legacy.CopySetting(
+                        LiveUpdateSettings,
+                        Legacy.Platform.Mobile,
+                        Legacy.Platform.Switch
+                    );
+                    Legacy.CopySetting(
+                        OverlaySettings,
+                        Legacy.Platform.Mobile,
+                        Legacy.Platform.Switch
+                    );
 
-                    Legacy.CopySetting(RealChannelSettings, Legacy.Platform.Mobile, Legacy.Platform.Switch);
-                    Legacy.CopySetting(VirtualChannelSettings, Legacy.Platform.Mobile, Legacy.Platform.Switch);
-                    Legacy.CopySetting(SampleRateSettings, Legacy.Platform.Mobile, Legacy.Platform.Switch);
-                    Legacy.CopySetting(SpeakerModeSettings, Legacy.Platform.Mobile, Legacy.Platform.Switch);
+                    Legacy.CopySetting(
+                        RealChannelSettings,
+                        Legacy.Platform.Mobile,
+                        Legacy.Platform.Switch
+                    );
+                    Legacy.CopySetting(
+                        VirtualChannelSettings,
+                        Legacy.Platform.Mobile,
+                        Legacy.Platform.Switch
+                    );
+                    Legacy.CopySetting(
+                        SampleRateSettings,
+                        Legacy.Platform.Mobile,
+                        Legacy.Platform.Switch
+                    );
+                    Legacy.CopySetting(
+                        SpeakerModeSettings,
+                        Legacy.Platform.Mobile,
+                        Legacy.Platform.Switch
+                    );
                     switchSettingsMigration = true;
                 }
 
                 // Fix up slashes for old settings meta data.
                 SourceProjectPath = RuntimeUtils.GetCommonPlatformPath(SourceProjectPath);
-                sourceBankPathUnformatted = RuntimeUtils.GetCommonPlatformPath(sourceBankPathUnformatted);
+                sourceBankPathUnformatted = RuntimeUtils.GetCommonPlatformPath(
+                    sourceBankPathUnformatted
+                );
 
                 // Remove the FMODStudioCache if in the old location
                 string oldCache = "Assets/Plugins/FMOD/Resources/FMODStudioCache.asset";
@@ -619,7 +641,7 @@ namespace FMODUnity
             Platforms.ForEach(LinkPlatform);
 
 #if UNITY_EDITOR
-            EditorSettings.CheckActiveBuildTarget();
+            //EditorSettings.CheckActiveBuildTarget();
 #endif
         }
 
@@ -656,8 +678,12 @@ namespace FMODUnity
                         platformToDestroy = newPlatform;
                     }
 
-                    RuntimeUtils.DebugLogWarningFormat("FMOD: Cleaning up duplicate platform: ID  = {0}, name = '{1}', type = {2}",
-                        platformToDestroy.Identifier, platformToDestroy.DisplayName, platformToDestroy.GetType().Name);
+                    RuntimeUtils.DebugLogWarningFormat(
+                        "FMOD: Cleaning up duplicate platform: ID  = {0}, name = '{1}', type = {2}",
+                        platformToDestroy.Identifier,
+                        platformToDestroy.DisplayName,
+                        platformToDestroy.GetType().Name
+                    );
 
                     DestroyImmediate(platformToDestroy, true);
                 }
@@ -693,7 +719,8 @@ namespace FMODUnity
 #if UNITY_EDITOR
         private const string RegisterStaticPluginsAssetPathRelative =
             "/Plugins/FMOD/Cache/fmod_register_static_plugins.cpp";
-        private const string RegisterStaticPluginsAssetPathFull = "Assets" + RegisterStaticPluginsAssetPathRelative;
+        private const string RegisterStaticPluginsAssetPathFull =
+            "Assets" + RegisterStaticPluginsAssetPathRelative;
 
         public static void CleanTemporaryChanges()
         {
@@ -704,7 +731,8 @@ namespace FMODUnity
         private static IEnumerable<string> AdditionalIl2CppFiles()
         {
             yield return Application.dataPath + RegisterStaticPluginsAssetPathRelative;
-            yield return Application.dataPath + "/Plugins/FMOD/src/Runtime/fmod_static_plugin_support.h";
+            yield return Application.dataPath
+                + "/Plugins/FMOD/src/Runtime/fmod_static_plugin_support.h";
         }
 
         public static void CleanIl2CppArgs()
@@ -718,7 +746,9 @@ namespace FMODUnity
             {
                 // Match on basename only in case the temp file location has moved
                 string basename = Regex.Escape(Path.GetFileName(path));
-                Regex regex = new Regex(Il2CppCommand_AdditionalCpp + "=\"[^\"]*" + basename + "\"");
+                Regex regex = new Regex(
+                    Il2CppCommand_AdditionalCpp + "=\"[^\"]*" + basename + "\""
+                );
 
                 for (int startIndex = 0; startIndex < newArguments.Length; )
                 {
@@ -729,7 +759,10 @@ namespace FMODUnity
                         break;
                     }
 
-                    RuntimeUtils.DebugLogFormat("FMOD: Removing Il2CPP argument '{0}'", match.Value);
+                    RuntimeUtils.DebugLogFormat(
+                        "FMOD: Removing Il2CPP argument '{0}'",
+                        match.Value
+                    );
 
                     int matchStart = match.Index;
                     int matchEnd = match.Index + match.Length;
@@ -744,7 +777,8 @@ namespace FMODUnity
                         ++matchEnd;
                     }
 
-                    newArguments = newArguments.Substring(0, matchStart) + newArguments.Substring(matchEnd);
+                    newArguments =
+                        newArguments.Substring(0, matchStart) + newArguments.Substring(matchEnd);
                     startIndex = matchStart;
                 }
             }
@@ -763,9 +797,7 @@ namespace FMODUnity
                 return;
             }
 
-            string[] TemporaryFiles = {
-                RegisterStaticPluginsAssetPathFull,
-            };
+            string[] TemporaryFiles = { RegisterStaticPluginsAssetPathFull, };
 
             foreach (string path in TemporaryFiles)
             {
@@ -820,23 +852,20 @@ namespace FMODUnity
         }
 
         [Serializable]
-        public class PlatformIntSetting : PlatformSetting<int>
-        {
-        }
+        public class PlatformIntSetting : PlatformSetting<int> { }
 
         [Serializable]
-        public class PlatformStringSetting : PlatformSetting<string>
-        {
-        }
+        public class PlatformStringSetting : PlatformSetting<string> { }
 
         [Serializable]
-        public class PlatformBoolSetting : PlatformSetting<TriStateBool>
-        {
-        }
+        public class PlatformBoolSetting : PlatformSetting<TriStateBool> { }
 
         // Copies a setting from one platform to another.
-        public static void CopySetting<T, U>(List<T> list, Platform fromPlatform, Platform toPlatform)
-            where T : PlatformSetting<U>, new()
+        public static void CopySetting<T, U>(
+            List<T> list,
+            Platform fromPlatform,
+            Platform toPlatform
+        ) where T : PlatformSetting<U>, new()
         {
             T fromSetting = list.Find((x) => x.Platform == fromPlatform);
             T toSetting = list.Find((x) => x.Platform == toPlatform);
@@ -857,12 +886,20 @@ namespace FMODUnity
             }
         }
 
-        public static void CopySetting(List<PlatformBoolSetting> list, Platform fromPlatform, Platform toPlatform)
+        public static void CopySetting(
+            List<PlatformBoolSetting> list,
+            Platform fromPlatform,
+            Platform toPlatform
+        )
         {
             CopySetting<PlatformBoolSetting, TriStateBool>(list, fromPlatform, toPlatform);
         }
 
-        public static void CopySetting(List<PlatformIntSetting> list, Platform fromPlatform, Platform toPlatform)
+        public static void CopySetting(
+            List<PlatformIntSetting> list,
+            Platform fromPlatform,
+            Platform toPlatform
+        )
         {
             CopySetting<PlatformIntSetting, int>(list, fromPlatform, toPlatform);
         }

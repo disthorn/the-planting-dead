@@ -20,6 +20,7 @@ namespace Brackeys9.Entity.Player
             base.Enter();
 
             _controller.Anim.runtimeAnimatorController = _controller.GhostAnim;
+            _controller.SetVelocityZero();
         }
 
         public override void LogicUpdate()

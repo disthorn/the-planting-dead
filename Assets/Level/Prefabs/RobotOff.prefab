@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5955789081168462690}
   - component: {fileID: 7644764487477911486}
   - component: {fileID: 1873607197}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: RobotOff
   m_TagString: Robot
   m_Icon: {fileID: 0}
@@ -78,7 +78,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 390f23218d2ea274bbf5eac12e3cb96a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 2, y: 2}
@@ -154,7 +154,7 @@ Rigidbody2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 128
+    m_Bits: 384
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
