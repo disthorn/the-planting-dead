@@ -17,6 +17,12 @@ namespace Brackeys9.Entity.Player
             _controller.Coll.bc.offset = new Vector2(0.001019f, -0.12503f);
             _controller.Coll.bc.size = new Vector2(0.999313f, 1.749935f);
 
+            foreach (var item in _controller.itemsToHighlight)
+            {
+                item.DeHighlight();
+            }
+            _controller.itemsToHighlight.Clear();
+
             _controller.plant.GetComponent<SpriteRenderer>().sprite = _controller.plant
                 .GetComponent<Vegetable>()
                 .sprite;

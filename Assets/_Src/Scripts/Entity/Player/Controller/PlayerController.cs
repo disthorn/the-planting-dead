@@ -1,7 +1,9 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Brackeys9.Entity.Player.Input;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace Brackeys9.Entity.Player
@@ -27,7 +29,7 @@ namespace Brackeys9.Entity.Player
         [SerializeField]
         private Vector2 _throwVelocity;
 
-        private List<IInteractable> _itemsToHighlight;
+        public List<IInteractable> itemsToHighlight;
 
         public PlayerData Data
         {
@@ -87,7 +89,7 @@ namespace Brackeys9.Entity.Player
         {
             CalculateJump();
 
-            _itemsToHighlight = new List<IInteractable>();
+            itemsToHighlight = new List<IInteractable>();
 
             Statemachine = new PlayerStatemachine();
             FormStatemachine = new PlayerFormStatemachine();
@@ -160,14 +162,10 @@ namespace Brackeys9.Entity.Player
 
             Flip();
 
-            if (FormStatemachine.State == GhostState)
-            {
-                Coll.collisionMask = _data.ghostCollisionMask;
-            }
-            else
-            {
-                Coll.collisionMask = _data.robotCollisionMask;
-            }
+            Coll.collisionMask =
+                FormStatemachine.State == GhostState
+                    ? _data.ghostCollisionMask
+                    : _data.robotCollisionMask;
 
             _currentState = Statemachine.State.ToString()[30..];
             _currentFormState = FormStatemachine.State.ToString()[30..];
@@ -181,25 +179,25 @@ namespace Brackeys9.Entity.Player
             {
                 if (FormStatemachine.State == GhostState && hit.collider.CompareTag("Robot"))
                 {
-                    _itemsToHighlight.Add(hit.transform.GetComponent<IInteractable>());
+                    itemsToHighlight.Add(hit.transform.GetComponent<IInteractable>());
                 }
                 else if (
                     FormStatemachine.State == RobotState && hit.collider.CompareTag("Vegetable")
                 )
                 {
-                    _itemsToHighlight.Add(hit.transform.GetComponent<IInteractable>());
+                    itemsToHighlight.Add(hit.transform.GetComponent<IInteractable>());
                 }
             }
             else
             {
-                foreach (var item in _itemsToHighlight)
+                foreach (var item in itemsToHighlight)
                 {
                     item.DeHighlight();
                 }
-                _itemsToHighlight.Clear();
+                itemsToHighlight.Clear();
             }
 
-            foreach (var item in _itemsToHighlight)
+            foreach (var item in itemsToHighlight)
             {
                 item.Highlight();
             }

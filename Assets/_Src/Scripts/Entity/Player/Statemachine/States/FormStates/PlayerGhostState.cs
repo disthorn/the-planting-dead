@@ -18,12 +18,14 @@ namespace Brackeys9.Entity.Player
         {
             base.Enter();
 
-            _controller.Coll.bc.offset = new Vector2(-0.03016f, -0.12503f);
+            _controller.Coll.bc.offset = new Vector2(0, -0.12503f);
             _controller.Coll.bc.size = new Vector2(0.562730f, 1.749935f);
 
-            // _controller.plant.GetComponent<SpriteRenderer>().sprite = _controller.plant
-            //     .GetComponent<Vegetable>()
-            //     .sprite;
+            foreach (var item in _controller.itemsToHighlight)
+            {
+                item.DeHighlight();
+            }
+            _controller.itemsToHighlight.Clear();
 
             _controller.Anim.runtimeAnimatorController = _controller.GhostAnim;
             _controller.SetVelocityZero();
@@ -33,39 +35,20 @@ namespace Brackeys9.Entity.Player
         {
             base.LogicUpdate();
 
-            var hits = _controller.Coll.RobotRaycastHit();
+            var hit = _controller.Coll.RobotRaycastHit();
 
-            foreach (var hit in hits)
+            if (hit)
             {
-                if (hit.collider.CompareTag("Robot"))
-                {
-                    IsNextToRobot = true;
-                    _controller.robot = hit.transform;
-                }
-                else
-                {
-                    IsNextToRobot = false;
-                }
+                IsNextToRobot = true;
+                _controller.robot = hit.transform;
             }
-
-            // IsNextToRobot =
-            //     _controller.Coll.RobotRaycastHit()
-            //     && _controller.Coll.RobotRaycastHit().collider.CompareTag("Robot");
+            else
+            {
+                IsNextToRobot = false;
+            }
 
             if (!IsNextToRobot)
-            {
-                // _controller.robot.GetComponent<SpriteRenderer>().sprite = _controller.robot
-                //     .GetComponent<RobotOff>()
-                //     .sprite;
-
                 return;
-            }
-
-            //_controller.robot = _controller.Coll.RobotRaycastHit().transform;
-
-            // _controller.robot.GetComponent<SpriteRenderer>().sprite = _controller.robot
-            //     .GetComponent<RobotOff>()
-            //     .highlightSprite;
 
             IsRobotFlipped = _controller.robot.GetComponent<SpriteRenderer>().flipX;
             RobotPos = _controller.robot.position;

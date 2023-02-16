@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Brackeys9.Entity.Player
@@ -7,6 +8,17 @@ namespace Brackeys9.Entity.Player
         public CollisionInfo Coll;
 
         public LayerMask collisionMask;
+
+        public float highlightRayLength;
+
+        [SerializeField]
+        private LayerMask _robotMask;
+
+        [SerializeField]
+        private LayerMask _plantMask;
+
+        [SerializeField]
+        private LayerMask _highlightMask;
 
         public void HorizontalCollision(ref Vector2 velocity)
         {
@@ -213,31 +225,74 @@ namespace Brackeys9.Entity.Player
             Coll.slopeNormal = hit.normal;
         }
 
-        public RaycastHit2D[] RobotRaycastHit()
+        public RaycastHit2D RobotRaycastHit()
         {
             var rayOrigin = new Vector2(
-                Coll.faceDir == 1 ? bc.bounds.max.x + 0.05f : bc.bounds.min.x - 0.05f,
-                bc.bounds.center.y - 0.1f
-            );
-            return Physics2D.RaycastAll(rayOrigin, Vector2.right * Coll.faceDir, 0.8f);
-        }
-
-        public RaycastHit2D[] PlantRaycastHit()
-        {
-            var rayOrigin = new Vector2(
-                Coll.faceDir == 1 ? bc.bounds.max.x + 0.05f : bc.bounds.min.x - 0.05f,
+                Coll.faceDir == 1 ? bc.bounds.max.x + 0.2f : bc.bounds.min.x - 0.2f,
                 bc.bounds.center.y - 0.2f
             );
-            return Physics2D.RaycastAll(rayOrigin, Vector2.right * Coll.faceDir, 0.3f);
+
+            return Physics2D.BoxCast(
+                rayOrigin,
+                new Vector2(0.1f, 1f),
+                0f,
+                Vector2.right * Coll.faceDir,
+                0.4f,
+                _robotMask
+            );
+            //return Physics2D.RaycastAll(rayOrigin, Vector2.right * Coll.faceDir, 0.8f);
         }
+
+        public RaycastHit2D PlantRaycastHit()
+        {
+            var rayOrigin = new Vector2(
+                Coll.faceDir == 1 ? bc.bounds.max.x + 0.2f : bc.bounds.min.x - 0.2f,
+                bc.bounds.center.y - 0.2f
+            );
+            return Physics2D.BoxCast(
+                rayOrigin,
+                new Vector2(0.1f, 1f),
+                0f,
+                Vector2.right * Coll.faceDir,
+                0.4f,
+                _plantMask
+            );
+            //return Physics2D.RaycastAll(rayOrigin, Vector2.right * Coll.faceDir, 0.3f);
+        }
+
+        // public RaycastHit2D HighlightRaycastHit()
+        // {
+        //     var rayOrigin = new Vector2(
+        //         Coll.faceDir == 1 ? bc.bounds.max.x + 0.2f : bc.bounds.min.x - 0.2f,
+        //         bc.bounds.center.y - 0.2f
+        //     );
+        //     return Physics2D.Raycast(rayOrigin, Vector2.right * Coll.faceDir, highlightRayLength);
+        // }
 
         public RaycastHit2D HighlightRaycastHit()
         {
             var rayOrigin = new Vector2(
-                Coll.faceDir == 1 ? bc.bounds.max.x + 0.05f : bc.bounds.min.x - 0.05f,
+                Coll.faceDir == 1 ? bc.bounds.max.x + 0.2f : bc.bounds.min.x - 0.2f,
                 bc.bounds.center.y - 0.2f
             );
-            return Physics2D.Raycast(rayOrigin, Vector2.right * Coll.faceDir, 0.3f);
+
+            return Physics2D.BoxCast(
+                rayOrigin,
+                new Vector2(0.1f, 1f),
+                0f,
+                Vector2.right * Coll.faceDir,
+                0.4f,
+                _highlightMask
+            );
+        }
+
+        private void OnDrawGizmos()
+        {
+            var rayOrigin = new Vector2(
+                Coll.faceDir == 1 ? bc.bounds.max.x + 0.2f : bc.bounds.min.x - 0.2f,
+                bc.bounds.center.y - 0.2f
+            );
+            Gizmos.DrawCube(rayOrigin, new Vector2(0.8f, 1f));
         }
 
         [System.Serializable]
