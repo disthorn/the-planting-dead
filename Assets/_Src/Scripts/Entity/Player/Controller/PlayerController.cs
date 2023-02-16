@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using Brackeys9.Entity.Player.Input;
 using UnityEngine;
 
@@ -25,6 +26,8 @@ namespace Brackeys9.Entity.Player
 
         [SerializeField]
         private Vector2 _throwVelocity;
+
+        private List<IInteractable> _itemsToHighlight;
 
         public PlayerData Data
         {
@@ -84,6 +87,8 @@ namespace Brackeys9.Entity.Player
         {
             CalculateJump();
 
+            _itemsToHighlight = new List<IInteractable>();
+
             Statemachine = new PlayerStatemachine();
             FormStatemachine = new PlayerFormStatemachine();
 
@@ -91,6 +96,8 @@ namespace Brackeys9.Entity.Player
             Input = GetComponent<PlayerInputHandler>();
             Sprite = GetComponent<SpriteRenderer>();
             Anim = GetComponent<Animator>();
+
+            Coll.collisionMask = _data.ghostCollisionMask;
 
             Anim.runtimeAnimatorController = GhostAnim;
 
@@ -138,6 +145,8 @@ namespace Brackeys9.Entity.Player
         {
             base.Update();
 
+            Highlight();
+
             if (isTransitioning)
             {
                 SetVelocityZero();
@@ -151,8 +160,49 @@ namespace Brackeys9.Entity.Player
 
             Flip();
 
+            if (FormStatemachine.State == GhostState)
+            {
+                Coll.collisionMask = _data.ghostCollisionMask;
+            }
+            else
+            {
+                Coll.collisionMask = _data.robotCollisionMask;
+            }
+
             _currentState = Statemachine.State.ToString()[30..];
             _currentFormState = FormStatemachine.State.ToString()[30..];
+        }
+
+        private void Highlight()
+        {
+            var hit = Coll.HighlightRaycastHit();
+
+            if (hit)
+            {
+                if (FormStatemachine.State == GhostState && hit.collider.CompareTag("Robot"))
+                {
+                    _itemsToHighlight.Add(hit.transform.GetComponent<IInteractable>());
+                }
+                else if (
+                    FormStatemachine.State == RobotState && hit.collider.CompareTag("Vegetable")
+                )
+                {
+                    _itemsToHighlight.Add(hit.transform.GetComponent<IInteractable>());
+                }
+            }
+            else
+            {
+                foreach (var item in _itemsToHighlight)
+                {
+                    item.DeHighlight();
+                }
+                _itemsToHighlight.Clear();
+            }
+
+            foreach (var item in _itemsToHighlight)
+            {
+                item.Highlight();
+            }
         }
 
         private void CalculateJump()
@@ -261,8 +311,8 @@ namespace Brackeys9.Entity.Player
             sprite.flipX = Coll.Coll.faceDir != 1;
             sprite.enabled = true;
 
+            robot.GetComponent<RobotOff>().doPhysics = true;
             robot.GetComponent<BoxCollider2D>().enabled = true;
-            robot.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
 
             Anim.StopPlayback();
             Anim.runtimeAnimatorController = GhostAnim;
@@ -281,8 +331,8 @@ namespace Brackeys9.Entity.Player
             var sprite = robot.GetComponent<SpriteRenderer>();
             sprite.enabled = false;
 
+            robot.GetComponent<RobotOff>().doPhysics = false;
             robot.GetComponent<BoxCollider2D>().enabled = false;
-            robot.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Static;
 
             Anim.Play("RobotStart");
         }
@@ -319,8 +369,8 @@ namespace Brackeys9.Entity.Player
             var sprite = plant.GetComponent<SpriteRenderer>();
             sprite.enabled = true;
 
-            plant.GetComponent<CircleCollider2D>().enabled = true;
-            plant.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
+            plant.GetComponent<BoxCollider2D>().enabled = true;
+            plant.GetComponent<Vegetable>().doPhysics = true;
 
             sprite.flipX = Coll.Coll.faceDir != 1;
 
@@ -336,17 +386,14 @@ namespace Brackeys9.Entity.Player
             var sprite = plant.GetComponent<SpriteRenderer>();
             sprite.enabled = true;
 
-            var rb = plant.GetComponent<Rigidbody2D>();
-
             plant.position = plantPos;
 
-            plant.GetComponent<CircleCollider2D>().enabled = true;
-            rb.bodyType = RigidbodyType2D.Dynamic;
-            rb.velocity = Vector2.zero;
-            rb.AddForce(
-                new Vector2(_throwVelocity.x * Coll.Coll.faceDir, _throwVelocity.y),
-                ForceMode2D.Impulse
-            );
+            var veg = plant.GetComponent<Vegetable>();
+            plant.GetComponent<BoxCollider2D>().enabled = true;
+            veg.doPhysics = true;
+
+            veg.velocity = Vector2.zero;
+            veg.velocity = new Vector2(_throwVelocity.x * Coll.Coll.faceDir, _throwVelocity.y);
 
             sprite.flipX = Coll.Coll.faceDir != 1;
         }
@@ -359,6 +406,19 @@ namespace Brackeys9.Entity.Player
             Statemachine.ChangeState(IdleState);
 
             isTransitioning = false;
+        }
+
+        public void DropPlant()
+        {
+            plant.position = transform.position;
+
+            var sprite = plant.GetComponent<SpriteRenderer>();
+            sprite.enabled = true;
+
+            plant.GetComponent<BoxCollider2D>().enabled = true;
+            plant.GetComponent<Vegetable>().doPhysics = true;
+
+            sprite.flipX = Coll.Coll.faceDir != 1;
         }
 
         private void CanFlip()

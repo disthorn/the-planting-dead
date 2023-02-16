@@ -27,6 +27,11 @@ namespace Brackeys9.Entity
             CalculateRaySpacing();
         }
 
+        public virtual void Update()
+        {
+            CalculateRaySpacing();
+        }
+
         public void UpdateRaycastOrigins()
         {
             _bounds = bc.bounds;

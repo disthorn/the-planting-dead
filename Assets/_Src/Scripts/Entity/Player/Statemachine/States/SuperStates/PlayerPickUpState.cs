@@ -19,7 +19,7 @@ namespace Brackeys9.Entity.Player
             var sprite = _controller.plant.GetComponent<SpriteRenderer>();
             sprite.enabled = false;
 
-            _controller.plant.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Static;
+            _controller.plant.GetComponent<Vegetable>().doPhysics = false;
 
             _controller.Anim.Play("RobotPickup");
         }

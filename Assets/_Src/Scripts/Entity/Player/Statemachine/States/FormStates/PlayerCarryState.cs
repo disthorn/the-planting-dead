@@ -14,11 +14,14 @@ namespace Brackeys9.Entity.Player
         {
             base.Enter();
 
+            _controller.Coll.bc.offset = new Vector2(0.001019f, -0.12503f);
+            _controller.Coll.bc.size = new Vector2(0.999313f, 1.749935f);
+
             _controller.plant.GetComponent<SpriteRenderer>().sprite = _controller.plant
                 .GetComponent<Vegetable>()
                 .sprite;
 
-            _controller.plant.GetComponent<CircleCollider2D>().enabled = false;
+            _controller.plant.GetComponent<BoxCollider2D>().enabled = false;
             _controller.Anim.runtimeAnimatorController = _controller.CarryAnim;
             _controller.SetVelocityZero();
         }

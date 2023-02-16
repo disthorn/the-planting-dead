@@ -32,7 +32,7 @@ Transform:
   m_Children:
   - {fileID: 3888801219139367978}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
+  m_RootOrder: 10
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8031763345858964922
 MonoBehaviour:
@@ -47,7 +47,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _sprite: {fileID: 0}
-  anim: {fileID: 1924363922721513414}
+  _anim: {fileID: 1924363922721513414}
 --- !u!61 &666779615171390055
 BoxCollider2D:
   m_ObjectHideFlags: 0

@@ -6,8 +6,7 @@ namespace Brackeys9.Entity.Player
     {
         public CollisionInfo Coll;
 
-        [SerializeField]
-        private LayerMask _collisionMask;
+        public LayerMask collisionMask;
 
         public void HorizontalCollision(ref Vector2 velocity)
         {
@@ -29,7 +28,7 @@ namespace Brackeys9.Entity.Player
                     rayOrigin,
                     Vector2.right * dirX,
                     rayLength,
-                    _collisionMask
+                    collisionMask
                 );
 
                 Debug.DrawRay(rayOrigin, Vector2.right * dirX, Color.green);
@@ -87,12 +86,7 @@ namespace Brackeys9.Entity.Player
                 var rayOrigin = (dirY == -1) ? _raycastOrigins.bottomLeft : _raycastOrigins.topLeft;
 
                 rayOrigin += Vector2.right * (_verticalRaySpacing * i + velocity.x);
-                var hit = Physics2D.Raycast(
-                    rayOrigin,
-                    Vector2.up * dirY,
-                    rayLength,
-                    _collisionMask
-                );
+                var hit = Physics2D.Raycast(rayOrigin, Vector2.up * dirY, rayLength, collisionMask);
 
                 Debug.DrawRay(rayOrigin, Vector2.up * dirY, Color.green);
 
@@ -129,7 +123,7 @@ namespace Brackeys9.Entity.Player
                     rayOrigin,
                     Vector2.right * dirX,
                     rayLength,
-                    _collisionMask
+                    collisionMask
                 );
 
                 if (!hit)
@@ -170,21 +164,21 @@ namespace Brackeys9.Entity.Player
                 _raycastOrigins.bottomLeft,
                 Vector2.down,
                 Mathf.Abs(velocity.y) + _skinWidth,
-                _collisionMask
+                collisionMask
             );
 
             var maxSlopeHitRight = Physics2D.Raycast(
                 _raycastOrigins.bottomRight,
                 Vector2.down,
                 Mathf.Abs(velocity.y) + _skinWidth,
-                _collisionMask
+                collisionMask
             );
 
             var dirX = (int)Mathf.Sign(velocity.x);
 
             var rayOrigin = (dirX == -1) ? _raycastOrigins.bottomRight : _raycastOrigins.bottomLeft;
 
-            var hit = Physics2D.Raycast(rayOrigin, Vector2.down, Mathf.Infinity, _collisionMask);
+            var hit = Physics2D.Raycast(rayOrigin, Vector2.down, Mathf.Infinity, collisionMask);
 
             if (!hit)
                 return;
@@ -219,16 +213,25 @@ namespace Brackeys9.Entity.Player
             Coll.slopeNormal = hit.normal;
         }
 
-        public RaycastHit2D RobotRaycastHit()
+        public RaycastHit2D[] RobotRaycastHit()
         {
             var rayOrigin = new Vector2(
                 Coll.faceDir == 1 ? bc.bounds.max.x + 0.05f : bc.bounds.min.x - 0.05f,
                 bc.bounds.center.y - 0.1f
             );
-            return Physics2D.Raycast(rayOrigin, Vector2.right * Coll.faceDir, 1f);
+            return Physics2D.RaycastAll(rayOrigin, Vector2.right * Coll.faceDir, 0.8f);
         }
 
-        public RaycastHit2D PlantRaycastHit()
+        public RaycastHit2D[] PlantRaycastHit()
+        {
+            var rayOrigin = new Vector2(
+                Coll.faceDir == 1 ? bc.bounds.max.x + 0.05f : bc.bounds.min.x - 0.05f,
+                bc.bounds.center.y - 0.2f
+            );
+            return Physics2D.RaycastAll(rayOrigin, Vector2.right * Coll.faceDir, 0.3f);
+        }
+
+        public RaycastHit2D HighlightRaycastHit()
         {
             var rayOrigin = new Vector2(
                 Coll.faceDir == 1 ? bc.bounds.max.x + 0.05f : bc.bounds.min.x - 0.05f,

@@ -53,12 +53,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   velocity: {x: 0, y: 0}
   plant: {fileID: 0}
+  robot: {fileID: 0}
   _currentState: 
   _currentFormState: 
   isTransitioning: 0
   canFlip: 0
   _plantOffset: {x: 0.5, y: -0.5}
-  _throwVelocity: {x: 8, y: 15}
+  _throwVelocity: {x: 6, y: 12}
   _ghostAnimator: {fileID: 9100000, guid: 98c28609b40b6ef4c94064ca4aa820aa, type: 2}
   _robotAnimator: {fileID: 9100000, guid: aea3b8c952d37824891e83064f4a7449, type: 2}
   _carryAnimator: {fileID: 9100000, guid: a1375cc10c33f7d4f90261f10b777cd9, type: 2}
@@ -76,8 +77,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bc: {fileID: 913799534300471581}
-  _horizontalRayCount: 8
-  _verticalRayCount: 4
+  _horizontalRayCount: 16
+  _verticalRayCount: 8
   Coll:
     faceDir: 0
     below: 0
@@ -90,7 +91,7 @@ MonoBehaviour:
     slopeAngleOld: 0
     slopeNormal: {x: 0, y: 0}
     velocityOld: {x: 0, y: 0}
-  _collisionMask:
+  collisionMask:
     serializedVersion: 2
     m_Bits: 8
 --- !u!114 &666336863572715057

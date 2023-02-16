@@ -26,5 +26,8 @@ namespace Brackeys9.Entity.Player
 
         [HideInInspector]
         public float velocitySmoothing;
+
+        public LayerMask ghostCollisionMask;
+        public LayerMask robotCollisionMask;
     }
 }

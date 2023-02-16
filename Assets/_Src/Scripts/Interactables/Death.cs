@@ -19,7 +19,7 @@ namespace Brackeys9
 
                 foreach (var objectToKill in _objectsToKill)
                 {
-                    objectToKill.GetComponent<IDestructable>().Destroy();
+                    objectToKill.GetComponent<IInteractable>().Destroy();
                 }
 
                 _objectsToKill.Remove(col.gameObject);

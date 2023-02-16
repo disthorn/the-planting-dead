@@ -80,6 +80,7 @@ namespace Brackeys9.Entity.Player
                         if (_controller.isTransitioning)
                             return;
 
+                        _controller.DropPlant();
                         ChangeState(_controller.RobotState);
                         _controller.Statemachine.ChangeState(_controller.RobotExitState);
                     }
