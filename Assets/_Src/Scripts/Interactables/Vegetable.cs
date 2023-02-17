@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Brackeys9.Entity
 {
-    public class Vegetable : EntityRaycastController, IInteractable
+    public class Vegetable : EntityRaycastController, IInteractable, IMovable
     {
         public Sprite highlightSprite;
         public Sprite sprite;
@@ -47,7 +47,7 @@ namespace Brackeys9.Entity
 
             ApplyGravity();
 
-            Move(velocity * Time.fixedDeltaTime);
+            Move(velocity * Time.fixedDeltaTime, false);
 
             RestrictVelocity();
         }
@@ -62,7 +62,7 @@ namespace Brackeys9.Entity
             _sprite.sprite = sprite;
         }
 
-        private void Move(Vector2 velocity)
+        public void Move(Vector2 velocity, bool standingOnPlatform)
         {
             UpdateRaycastOrigins();
             Coll.Reset();

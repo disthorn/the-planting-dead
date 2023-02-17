@@ -8,7 +8,9 @@ using UnityEngine;
 
 namespace Brackeys9.Entity.Player
 {
-    public class PlayerController : EntityController<PlayerStatemachine, PlayerFormStatemachine>
+    public class PlayerController
+        : EntityController<PlayerStatemachine, PlayerFormStatemachine>,
+            IMovable
     {
         public Transform plant;
         public Transform robot;
@@ -112,7 +114,7 @@ namespace Brackeys9.Entity.Player
             Statemachine.Initialize(this, Coll, Input);
         }
 
-        public void Move(Vector2 velocity)
+        public void Move(Vector2 velocity, bool standingOnPlatform)
         {
             Coll.UpdateRaycastOrigins();
             Coll.Coll.Reset();
@@ -121,8 +123,19 @@ namespace Brackeys9.Entity.Player
             if (velocity.y < 0)
                 Coll.DescendSlope(ref velocity);
 
-            if (Mathf.Abs(velocity.x) > 0.01f)
-                Coll.Coll.faceDir = (int)Mathf.Sign(velocity.x);
+            if (!isTransitioning)
+            {
+                if (standingOnPlatform)
+                {
+                    if (Input.InputX != 0)
+                        Coll.Coll.faceDir = (int)Mathf.Sign(Input.InputX);
+                }
+                else
+                {
+                    if (Mathf.Abs(velocity.x) > 0.01f && Input.InputX != 0)
+                        Coll.Coll.faceDir = (int)Mathf.Sign(velocity.x);
+                }
+            }
 
             Coll.HorizontalCollision(ref velocity);
 
@@ -130,6 +143,11 @@ namespace Brackeys9.Entity.Player
                 Coll.VerticalCollision(ref velocity);
 
             transform.Translate(velocity);
+
+            if (standingOnPlatform)
+            {
+                Coll.Coll.below = true;
+            }
         }
 
         protected override void FixedUpdate()
@@ -138,7 +156,7 @@ namespace Brackeys9.Entity.Player
 
             ApplyGravity();
 
-            Move(velocity * Time.fixedDeltaTime);
+            Move(velocity * Time.fixedDeltaTime, false);
 
             RestrictVelocity();
         }
@@ -304,13 +322,13 @@ namespace Brackeys9.Entity.Player
         {
             SetVelocityZero();
 
-            robot.position = transform.position;
             var sprite = robot.GetComponent<SpriteRenderer>();
             sprite.flipX = Coll.Coll.faceDir != 1;
             sprite.enabled = true;
 
             robot.GetComponent<RobotOff>().doPhysics = true;
             robot.GetComponent<BoxCollider2D>().enabled = true;
+            robot.position = transform.position;
 
             Anim.StopPlayback();
             Anim.runtimeAnimatorController = GhostAnim;

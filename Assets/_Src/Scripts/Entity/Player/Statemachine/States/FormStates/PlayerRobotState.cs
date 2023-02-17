@@ -17,8 +17,8 @@ namespace Brackeys9.Entity.Player
         {
             base.Enter();
 
-            _controller.Coll.bc.offset = new Vector2(0, -0.12503f);
-            _controller.Coll.bc.size = new Vector2(0.999313f, 1.749935f);
+            _controller.Coll.bc.offset = new Vector2(0, -0.3420473f);
+            _controller.Coll.bc.size = new Vector2(0.999313f, 1.304193f);
 
             foreach (var item in _controller.itemsToHighlight)
             {

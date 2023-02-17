@@ -2,7 +2,7 @@
 
 namespace Brackeys9.Entity
 {
-    public class RobotOff : EntityRaycastController, IInteractable
+    public class RobotOff : EntityRaycastController, IInteractable, IMovable
     {
         public Sprite highlightSprite;
         public Sprite sprite;
@@ -32,7 +32,7 @@ namespace Brackeys9.Entity
 
             ApplyGravity();
 
-            Move(_velocity * Time.fixedDeltaTime);
+            Move(_velocity * Time.fixedDeltaTime, false);
 
             RestrictVelocity();
         }
@@ -51,7 +51,7 @@ namespace Brackeys9.Entity
                 _velocity.y = -30;
         }
 
-        private void Move(Vector2 velocity)
+        public void Move(Vector2 velocity, bool standingOnPlatform)
         {
             UpdateRaycastOrigins();
             Coll.Reset();

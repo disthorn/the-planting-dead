@@ -9,8 +9,6 @@ namespace Brackeys9.Entity.Player
 
         public LayerMask collisionMask;
 
-        public float highlightRayLength;
-
         [SerializeField]
         private LayerMask _robotMask;
 
