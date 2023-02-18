@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Brackeys9.Entity;
+using UnityEngine;
 
 namespace Brackeys9
 {
@@ -15,11 +16,20 @@ namespace Brackeys9
                 .Play(!isFacingLeft ? "RobotSpawnerSpawn" : "RobotSpawnerSpawnLeft");
         }
 
+        private void DisableInteraction()
+        {
+            if (_sprite == null)
+                return;
+
+            _sprite.GetComponent<RobotOff>().canInteract = false;
+        }
+
         private void MakeSpriteVisible()
         {
             if (_sprite == null)
                 return;
 
+            _sprite.GetComponent<RobotOff>().canInteract = true;
             _sprite.enabled = true;
         }
     }

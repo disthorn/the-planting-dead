@@ -9,6 +9,7 @@ TagManager:
   - Goal
   - MovingPlatform
   - Door
+  - LevelManager
   layers:
   - Default
   - TransparentFX

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 9675e039bfd870b4abf542d01179911d
+guid: 9c24f8f1f1a9d4945ac84b730a302b37
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -69,7 +69,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 256
+    maxTextureSize: 512
     resizeAlgorithm: 0
     textureFormat: 4
     textureCompression: 1
@@ -124,8 +124,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 32
-        height: 32
+        width: 36
+        height: 36
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -133,8 +133,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cdbe7de32688b534d8553cc50c29eb0a
-      internalID: -210314881
+      spriteID: a8db54a80921e004fa081dfe5b75712e
+      internalID: 1953785652
       vertices: []
       indices: 
       edges: []
@@ -143,10 +143,10 @@ TextureImporter:
       name: GhostMove_1
       rect:
         serializedVersion: 2
-        x: 32
+        x: 36
         y: 0
-        width: 32
-        height: 32
+        width: 36
+        height: 36
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -154,8 +154,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ab2fb971f85e2574e9b16183185ebda2
-      internalID: -1730109158
+      spriteID: eae82588133038a42849fe8ad62b56c0
+      internalID: 1849432712
       vertices: []
       indices: 
       edges: []
@@ -164,10 +164,10 @@ TextureImporter:
       name: GhostMove_2
       rect:
         serializedVersion: 2
-        x: 64
+        x: 72
         y: 0
-        width: 32
-        height: 32
+        width: 36
+        height: 36
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -175,8 +175,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f83f12db2accb6b4db18d73818fe3a13
-      internalID: -1439446511
+      spriteID: 6ff78932176334d43899ce0685cdf585
+      internalID: 317516184
       vertices: []
       indices: 
       edges: []
@@ -185,10 +185,10 @@ TextureImporter:
       name: GhostMove_3
       rect:
         serializedVersion: 2
-        x: 96
+        x: 108
         y: 0
-        width: 32
-        height: 32
+        width: 36
+        height: 36
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -196,8 +196,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 522097fcd1103714f83589e05a65e15f
-      internalID: 1894794690
+      spriteID: 08a4a3d0f0ee6a0409e081b3133cdd2b
+      internalID: -984382842
       vertices: []
       indices: 
       edges: []
@@ -213,10 +213,10 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      GhostMove_3: 1894794690
-      GhostMove_1: -1730109158
-      GhostMove_2: -1439446511
-      GhostMove_0: -210314881
+      GhostMove_3: -984382842
+      GhostMove_1: 1849432712
+      GhostMove_2: 317516184
+      GhostMove_0: 1953785652
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

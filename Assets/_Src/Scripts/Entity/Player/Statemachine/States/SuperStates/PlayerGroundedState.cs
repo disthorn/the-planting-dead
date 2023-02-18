@@ -12,7 +12,14 @@
         {
             base.LogicUpdate();
 
-            _controller.CalculateVelocity(PlayerData.groundAcceleration);
+            if (_controller.canMove)
+            {
+                _controller.CalculateVelocity(PlayerData.groundAcceleration);
+            }
+            else
+            {
+                _controller.SetVelocityX(0f);
+            }
         }
     }
 }

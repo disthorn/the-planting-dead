@@ -12,8 +12,7 @@ namespace Brackeys9.Entity
         [SerializeField]
         private int _dir;
 
-        [SerializeField]
-        private float _speed;
+        private const float _speed = 0.06f;
 
         private float _velocity;
 
@@ -82,7 +81,12 @@ namespace Brackeys9.Entity
                     movedPassengers.Add(hit.transform);
 
                     passengerMovement.Add(
-                        new PassengerMovement(hit.transform, new Vector3(velocity, default), true, true)
+                        new PassengerMovement(
+                            hit.transform,
+                            new Vector3(velocity, default),
+                            true,
+                            true
+                        )
                     );
                 }
             }

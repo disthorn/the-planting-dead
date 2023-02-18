@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 1582376369de2fe4796b47e9b65f4e17
+guid: a5076e0fdd57d1142afca491de91d2b9
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -124,8 +124,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 32
-        height: 32
+        width: 36
+        height: 36
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -133,8 +133,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 69b09b2156036b3498242abe48818ac2
-      internalID: -302707526
+      spriteID: 5493dbe6862781a4696e64b86a4e4195
+      internalID: 250395969
       vertices: []
       indices: 
       edges: []
@@ -143,10 +143,10 @@ TextureImporter:
       name: GhostExit_1
       rect:
         serializedVersion: 2
-        x: 32
+        x: 36
         y: 0
-        width: 32
-        height: 32
+        width: 36
+        height: 36
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -154,8 +154,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 73b0db067406ca34ebf0c68f08b7f731
-      internalID: -306834886
+      spriteID: a9bd040fed0898a43b9656d5d233a5b4
+      internalID: -1130544690
       vertices: []
       indices: 
       edges: []
@@ -164,10 +164,10 @@ TextureImporter:
       name: GhostExit_2
       rect:
         serializedVersion: 2
-        x: 64
+        x: 72
         y: 0
-        width: 32
-        height: 32
+        width: 36
+        height: 36
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -175,8 +175,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ca7997904c30c894e9bf7ee8ca8ace8e
-      internalID: 1319788130
+      spriteID: a92b1bf30d41acb47b5484b22dc0ca8e
+      internalID: 1975087771
       vertices: []
       indices: 
       edges: []
@@ -185,10 +185,10 @@ TextureImporter:
       name: GhostExit_3
       rect:
         serializedVersion: 2
-        x: 96
+        x: 108
         y: 0
-        width: 32
-        height: 32
+        width: 36
+        height: 36
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -196,8 +196,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 06cc28a9dcc3c0b4fa4a83b3aaf71a52
-      internalID: -576249724
+      spriteID: 71eb419fb6bcb574f9bd9e50c46d0e00
+      internalID: 1637129503
       vertices: []
       indices: 
       edges: []
@@ -206,10 +206,10 @@ TextureImporter:
       name: GhostExit_4
       rect:
         serializedVersion: 2
-        x: 128
+        x: 144
         y: 0
-        width: 32
-        height: 32
+        width: 36
+        height: 36
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -217,8 +217,29 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ab9e0a1e30c6eab43ab108f45e834429
-      internalID: 1344807139
+      spriteID: 05a68a904ab020a448b5e58ca52a095d
+      internalID: 1850977658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GhostExit_5
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 0
+        width: 36
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad6e440ba40e78145863524ba48b94b1
+      internalID: 480212499
       vertices: []
       indices: 
       edges: []
@@ -234,11 +255,12 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      GhostExit_2: 1319788130
-      GhostExit_3: -576249724
-      GhostExit_1: -306834886
-      GhostExit_4: 1344807139
-      GhostExit_0: -302707526
+      GhostExit_2: 1975087771
+      GhostExit_3: 1637129503
+      GhostExit_1: -1130544690
+      GhostExit_4: 1850977658
+      GhostExit_5: 480212499
+      GhostExit_0: 250395969
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

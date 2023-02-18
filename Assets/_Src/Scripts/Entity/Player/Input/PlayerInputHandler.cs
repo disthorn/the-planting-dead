@@ -17,6 +17,8 @@ namespace Brackeys9.Entity.Player.Input
 
         public bool ThrowInput { get; private set; }
 
+        public bool ReloadInput { get; private set; }
+
         private const float _jumpInputHoldTime = 0.07f;
 
         private float _jumpInputStartTime;
@@ -51,6 +53,14 @@ namespace Brackeys9.Entity.Player.Input
                 ThrowInput = true;
 
                 Invoke(nameof(SetThrowInputFalse), 0.005f);
+            }
+        }
+
+        public void OnReloadInput(InputAction.CallbackContext context)
+        {
+            if (context.started)
+            {
+                ReloadInput = true;
             }
         }
 

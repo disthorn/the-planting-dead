@@ -32,14 +32,21 @@
         {
             base.LogicUpdate();
 
-            _controller.CalculateVelocity(PlayerData.airAcceleration);
-
-            if (!_controller.Input.JumpInputStop)
-                return;
-
-            if (_controller.velocity.y > _data.minJumpVelocity)
+            if (_controller.canMove)
             {
-                _controller.SetVelocityY(_data.minJumpVelocity);
+                _controller.CalculateVelocity(PlayerData.airAcceleration);
+
+                if (!_controller.Input.JumpInputStop)
+                    return;
+
+                if (_controller.velocity.y > _data.minJumpVelocity)
+                {
+                    _controller.SetVelocityY(_data.minJumpVelocity);
+                }
+            }
+            else
+            {
+                _controller.SetVelocityX(0f);
             }
 
             // switch (_controller.FormStatemachine.State)

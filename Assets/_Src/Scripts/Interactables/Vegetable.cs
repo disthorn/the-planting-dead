@@ -28,6 +28,8 @@ namespace Brackeys9.Entity
 
         private Rigidbody2D _rb;
 
+        public bool canInteract { get; set; }
+
         private void Start()
         {
             if (_spawner == null)
@@ -38,6 +40,8 @@ namespace Brackeys9.Entity
             _spawnPoint = (Vector2)_spawner.transform.position + _offset;
 
             _sprite = GetComponent<SpriteRenderer>();
+
+            canInteract = true;
         }
 
         protected void FixedUpdate()
@@ -93,7 +97,12 @@ namespace Brackeys9.Entity
 
         private void RestrictVelocity()
         {
-            if (Coll.below || Coll.above)
+            if (Coll.above)
+            {
+                velocity.y = 0;
+            }
+
+            if (Coll.below)
             {
                 velocity = Vector2.zero;
             }

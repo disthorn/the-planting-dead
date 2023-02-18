@@ -17,19 +17,9 @@ namespace Brackeys9
         private Transform _door;
 
         [SerializeField]
-        private float _speed;
+        private float _smoothAmount;
 
-        [Range(0, 2)]
-        [SerializeField]
-        private float _easeAmount;
-
-        [SerializeField]
-        private AnimationCurve _curve;
-
-        private float _current,
-            _target;
-
-        private float _percentBetweenWaypoints;
+        private Vector2 _velocity;
 
         private void Awake()
         {
@@ -40,15 +30,16 @@ namespace Brackeys9
 
         private void FixedUpdate()
         {
-            _current = Mathf.MoveTowards(_current, _target, _speed * Time.fixedDeltaTime);
-
-            _door.localPosition = Vector3.Lerp(Vector3.zero, _nextPos, _curve.Evaluate(_current));
+            _door.localPosition = Vector2.SmoothDamp(
+                _door.localPosition,
+                _nextPos,
+                ref _velocity,
+                _smoothAmount * Time.fixedDeltaTime
+            );
         }
 
         public void Open()
         {
-            _target = _target == 0 ? 1 : 0;
-
             _nextPos = _endPoint;
 
             DisableCollision();
@@ -56,35 +47,9 @@ namespace Brackeys9
 
         public void Close()
         {
-            _target = _target == 0 ? 1 : 0;
-
             _nextPos = _startPoint;
 
             EnableCollision();
-        }
-
-        private float Ease(float x)
-        {
-            var a = _easeAmount + 1;
-            return Mathf.Pow(x, a) / (Mathf.Pow(x, a) + Mathf.Pow(1 - x, a));
-        }
-
-        private Vector2 CalculateMovement()
-        {
-            var distanceBetweenWaypoints = Vector2.Distance(_startPoint, _endPoint);
-
-            _percentBetweenWaypoints += Time.deltaTime * _speed / distanceBetweenWaypoints;
-            _percentBetweenWaypoints = Mathf.Clamp01(_percentBetweenWaypoints);
-            var easedPercentBetweenWaypoints = Ease(_percentBetweenWaypoints);
-
-            var newPos = Vector3.Lerp(_startPoint, _endPoint, easedPercentBetweenWaypoints);
-
-            if (_percentBetweenWaypoints >= 1)
-            {
-                _percentBetweenWaypoints = 0;
-            }
-
-            return newPos;
         }
 
         public void DisableCollision() => _bc.enabled = false;

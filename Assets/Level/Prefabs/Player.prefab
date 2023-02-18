@@ -37,7 +37,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 1
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &913799534300471578
 MonoBehaviour:
@@ -60,6 +60,9 @@ MonoBehaviour:
   canFlip: 0
   _plantOffset: {x: 0.5, y: -0.5}
   _throwVelocity: {x: 6, y: 12}
+  _reload:
+    m_PersistentCalls:
+      m_Calls: []
   _ghostAnimator: {fileID: 9100000, guid: 98c28609b40b6ef4c94064ca4aa820aa, type: 2}
   _robotAnimator: {fileID: 9100000, guid: aea3b8c952d37824891e83064f4a7449, type: 2}
   _carryAnimator: {fileID: 9100000, guid: a1375cc10c33f7d4f90261f10b777cd9, type: 2}
@@ -94,7 +97,6 @@ MonoBehaviour:
   collisionMask:
     serializedVersion: 2
     m_Bits: 8
-  highlightRayLength: 0
   _robotMask:
     serializedVersion: 2
     m_Bits: 512
@@ -421,6 +423,23 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: ebc9e085-a74c-4c7f-92f0-1c8a7d6b6c2c
     m_ActionName: Player/Throw[/Keyboard/z,/Keyboard/l]
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 913799534300471576}
+        m_TargetAssemblyTypeName: Brackeys9.Entity.Player.Input.PlayerInputHandler,
+          Assembly-CSharp
+        m_MethodName: OnReloadInput
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 074413d9-9b99-42b7-b0f9-837098a85e9f
+    m_ActionName: Player/Reload[/Keyboard/r]
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player

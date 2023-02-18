@@ -17,8 +17,17 @@ namespace Brackeys9
 
         private HashSet<Collider2D> _colls;
 
+        [SerializeField]
+        private Sprite _upSprite;
+
+        [SerializeField]
+        private Sprite _downSprite;
+
+        private SpriteRenderer _sprite;
+
         private void Awake()
         {
+            _sprite = GetComponent<SpriteRenderer>();
             _colls = new HashSet<Collider2D>();
             _bc = GetComponent<BoxCollider2D>();
         }
@@ -35,6 +44,7 @@ namespace Brackeys9
             if (_colls.Count == 0)
             {
                 _PressedDown.Invoke();
+                _sprite.sprite = _downSprite;
             }
 
             if (!_colls.Contains(col))
@@ -60,7 +70,14 @@ namespace Brackeys9
             if (_colls.Count == 0)
             {
                 _PressedUp.Invoke();
+                _sprite.sprite = _upSprite;
             }
+        }
+
+        private void OnDisable()
+        {
+            _PressedDown.RemoveAllListeners();
+            _PressedUp.RemoveAllListeners();
         }
     }
 }

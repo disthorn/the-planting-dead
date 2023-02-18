@@ -23,7 +23,7 @@ namespace Brackeys9.Entity.Player
         public override void TransitionBetweenStates()
         {
             base.TransitionBetweenStates();
-            
+
             switch (State)
             {
                 case PlayerGroundedState:
@@ -33,6 +33,7 @@ namespace Brackeys9.Entity.Player
                             _input.JumpInput
                             && _controller.Data.hangTimeCounter > 0f
                             && _controller.velocity.y == 0
+                            && _controller.canMove
                         )
                         {
                             ChangeState(_controller.JumpState);
@@ -62,7 +63,7 @@ namespace Brackeys9.Entity.Player
             switch (State)
             {
                 case PlayerIdleState:
-                    if (_input.InputX != 0)
+                    if (_input.InputX != 0 && _controller.canMove)
                     {
                         ChangeState(_controller.MoveState);
                     }
@@ -88,6 +89,7 @@ namespace Brackeys9.Entity.Player
                             _input.JumpInput
                             && _controller.Data.hangTimeCounter > 0f
                             && _controller.velocity.y <= 0
+                            && _controller.canMove
                         )
                         {
                             ChangeState(_controller.JumpState);

@@ -1,10 +1,9 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using Brackeys9.Entity.Player.Input;
-using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace Brackeys9.Entity.Player
 {
@@ -12,6 +11,8 @@ namespace Brackeys9.Entity.Player
         : EntityController<PlayerStatemachine, PlayerFormStatemachine>,
             IMovable
     {
+        public bool canMove;
+
         public Transform plant;
         public Transform robot;
 
@@ -33,6 +34,9 @@ namespace Brackeys9.Entity.Player
 
         public List<IInteractable> itemsToHighlight;
 
+        [SerializeField]
+        private UnityEvent _reloaded;
+
         public PlayerData Data
         {
             get => _data;
@@ -44,6 +48,7 @@ namespace Brackeys9.Entity.Player
         public PlayerGhostState GhostState { get; private set; }
         public PlayerRobotState RobotState { get; private set; }
         public PlayerCarryState CarryState { get; private set; }
+        public PlayerDeadState DeadState { get; private set; }
 
         public PlayerGhostExitState GhostExitState { get; private set; }
         public PlayerRobotExitState RobotExitState { get; private set; }
@@ -112,6 +117,22 @@ namespace Brackeys9.Entity.Player
 
             Statemachine.Initialize(IdleState);
             Statemachine.Initialize(this, Coll, Input);
+            Invoke(nameof(EnableMovement), 1f);
+
+            if (plant == null)
+            {
+                plant = GameObject.FindGameObjectWithTag("Vegetable").transform;
+            }
+
+            if (robot == null)
+            {
+                robot = GameObject.FindGameObjectsWithTag("Robot")[0].transform;
+            }
+        }
+
+        private void EnableMovement()
+        {
+            canMove = true;
         }
 
         public void Move(Vector2 velocity, bool standingOnPlatform)
@@ -164,6 +185,15 @@ namespace Brackeys9.Entity.Player
         protected override void Update()
         {
             base.Update();
+
+            if (Input.ReloadInput)
+            {
+                var go = GameObject.FindGameObjectWithTag("LevelManager");
+
+                _reloaded.AddListener(go.GetComponent<LevelManager>().Reload);
+                _reloaded.Invoke();
+                _reloaded.RemoveAllListeners();
+            }
 
             Highlight();
 
@@ -297,6 +327,7 @@ namespace Brackeys9.Entity.Player
             GhostState = new PlayerGhostState(FormStatemachine, Data, this);
             RobotState = new PlayerRobotState(FormStatemachine, Data, this);
             CarryState = new PlayerCarryState(FormStatemachine, Data, this);
+            DeadState = new PlayerDeadState(FormStatemachine, Data, this);
 
             IdleState = new PlayerIdleState(Statemachine, Data, this);
             MoveState = new PlayerMoveState(Statemachine, Data, this);
@@ -355,7 +386,7 @@ namespace Brackeys9.Entity.Player
 
         public void Die()
         {
-            Debug.Log("You died! Please add proper death thank you!");
+            FormStatemachine.ChangeState(DeadState);
         }
 
         public void PickUp()

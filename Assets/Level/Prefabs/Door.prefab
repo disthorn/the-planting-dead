@@ -32,7 +32,7 @@ Transform:
   m_Children:
   - {fileID: 2231503360096132986}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
+  m_RootOrder: 10
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &1146827728628605754
 BoxCollider2D:
@@ -92,6 +92,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _door: {fileID: 2231503360096132986}
+  _smoothAmount: 10
 --- !u!1 &2860761530701386801
 GameObject:
   m_ObjectHideFlags: 0

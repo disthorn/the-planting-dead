@@ -1,4 +1,6 @@
-﻿using UnityEngine;
+﻿using System;
+using Brackeys9.Entity;
+using UnityEngine;
 
 namespace Brackeys9
 {
@@ -7,11 +9,30 @@ namespace Brackeys9
         [SerializeField]
         private SpriteRenderer _sprite;
 
+        private void Awake()
+        {
+            if (_sprite == null)
+            {
+                _sprite = GameObject
+                    .FindGameObjectWithTag("Vegetable")
+                    .GetComponent<SpriteRenderer>();
+            }
+        }
+
+        private void DisableInteraction()
+        {
+            if (_sprite == null)
+                return;
+
+            _sprite.GetComponent<Vegetable>().canInteract = false;
+        }
+
         private void MakeSpriteVisible()
         {
             if (_sprite == null)
                 return;
 
+            _sprite.GetComponent<Vegetable>().canInteract = true;
             _sprite.enabled = true;
         }
     }

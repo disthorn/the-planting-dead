@@ -15,5 +15,13 @@
             _data = data;
             _controller = controller;
         }
+
+        public override void LogicUpdate()
+        {
+            base.LogicUpdate();
+
+            if (!_controller.canMove)
+                return;
+        }
     }
 }

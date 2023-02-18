@@ -31,6 +31,7 @@ namespace Brackeys9.Entity.Player
                         if (
                             _input.InteractInput
                             && _controller.Statemachine.State != _controller.GhostExitState
+                            && _controller.robot.GetComponent<IInteractable>().canInteract
                         )
                         {
                             if (_controller.isTransitioning)
@@ -48,6 +49,7 @@ namespace Brackeys9.Entity.Player
                         if (
                             _input.JumpInput
                             && _controller.Statemachine.State != _controller.RobotExitState
+                            && _controller.plant.GetComponent<IInteractable>().canInteract
                         )
                         {
                             if (_controller.isTransitioning)

@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using Brackeys9.Entity;
+using UnityEngine.Events;
 
 namespace Brackeys9
 {
@@ -13,8 +14,13 @@ namespace Brackeys9
         [SerializeField]
         private Animator _anim;
 
+        [SerializeField]
+        private UnityEvent _finished;
+
         private void Awake()
         {
+            _vegetable = GameObject.FindGameObjectWithTag("Vegetable").GetComponent<Vegetable>();
+
             _sprite = _vegetable.GetComponent<SpriteRenderer>();
         }
 
@@ -31,13 +37,22 @@ namespace Brackeys9
             if (!col.CompareTag("Vegetable"))
                 return;
 
-            Debug.Log("WIN!");
-
             MakeSpriteInvisible();
 
             _vegetable.GetComponent<BoxCollider2D>().enabled = false;
 
             _anim.Play("GoalFinishLevel");
+
+            FinishLevel();
+        }
+
+        private void FinishLevel()
+        {
+            var go = GameObject.FindGameObjectWithTag("LevelManager");
+
+            _finished.AddListener(go.GetComponent<LevelManager>().FinishLevel);
+            _finished.Invoke();
+            _finished.RemoveAllListeners();
         }
     }
 }
