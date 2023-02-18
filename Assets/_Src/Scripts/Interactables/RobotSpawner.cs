@@ -1,4 +1,5 @@
-﻿using Brackeys9.Entity;
+﻿using System;
+using Brackeys9.Entity;
 using UnityEngine;
 
 namespace Brackeys9
@@ -9,6 +10,17 @@ namespace Brackeys9
 
         [SerializeField]
         private SpriteRenderer _sprite;
+
+        private void Awake()
+        {
+            foreach (var robot in GameObject.FindGameObjectsWithTag("Robot"))
+            {
+                if (Vector2.Distance(robot.transform.position, transform.position) < 0.5f)
+                {
+                    _sprite = robot.GetComponent<SpriteRenderer>();
+                }
+            }
+        }
 
         public void SpawnAnimation()
         {

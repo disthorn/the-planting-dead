@@ -19,13 +19,26 @@ namespace Brackeys9.Entity
 
         private Vector2 _offset = new Vector2(0, 1f);
 
-        public CollisionInfo Coll;
+        private CollisionInfo _coll;
 
         private Vector2 _velocity;
 
         public LayerMask collisionMask;
 
         public bool canInteract { get; set; }
+
+        public override void Awake()
+        {
+            base.Awake();
+
+            foreach (var spawner in GameObject.FindGameObjectsWithTag("RobotSpawner"))
+            {
+                if (Vector2.Distance(spawner.transform.position, transform.position) < 0.5f)
+                {
+                    _spawner = spawner.GetComponent<RobotSpawner>();
+                }
+            }
+        }
 
         protected void FixedUpdate()
         {
@@ -46,7 +59,7 @@ namespace Brackeys9.Entity
 
         private void RestrictVelocity()
         {
-            if (Coll.below || Coll.above)
+            if (_coll.below || _coll.above)
                 _velocity.y = 0;
 
             if (_velocity.y < -30)
@@ -56,11 +69,11 @@ namespace Brackeys9.Entity
         public void Move(Vector2 velocity, bool standingOnPlatform)
         {
             UpdateRaycastOrigins();
-            Coll.Reset();
-            Coll.velocityOld = velocity;
+            _coll.Reset();
+            _coll.velocityOld = velocity;
 
             if (Mathf.Abs(velocity.x) > 0.01f)
-                Coll.faceDir = (int)Mathf.Sign(velocity.x);
+                _coll.faceDir = (int)Mathf.Sign(velocity.x);
 
             HorizontalCollision(ref velocity);
 
@@ -68,11 +81,16 @@ namespace Brackeys9.Entity
                 VerticalCollision(ref velocity);
 
             transform.Translate(velocity);
+
+            if (standingOnPlatform)
+            {
+                _coll.below = true;
+            }
         }
 
         private void HorizontalCollision(ref Vector2 velocity)
         {
-            var dirX = Coll.faceDir;
+            var dirX = _coll.faceDir;
             var rayLength = Mathf.Abs(velocity.x) + _skinWidth;
 
             if (Mathf.Abs(velocity.x) < (_skinWidth))
@@ -104,8 +122,8 @@ namespace Brackeys9.Entity
                 velocity.x = (hit.distance - _skinWidth) * dirX;
                 rayLength = hit.distance;
 
-                Coll.left = dirX == -1;
-                Coll.right = dirX == 1;
+                _coll.left = dirX == -1;
+                _coll.right = dirX == 1;
             }
         }
 
@@ -129,8 +147,8 @@ namespace Brackeys9.Entity
                 velocity.y = (hit.distance - _skinWidth) * dirY;
                 rayLength = hit.distance;
 
-                Coll.below = dirY == -1;
-                Coll.above = dirY == 1;
+                _coll.below = dirY == -1;
+                _coll.above = dirY == 1;
             }
         }
 

@@ -1,4 +1,6 @@
-﻿namespace Brackeys9.Entity.Player
+﻿using UnityEngine;
+
+namespace Brackeys9.Entity.Player
 {
     public class PlayerInAirState : PlayerState
     {
@@ -15,7 +17,7 @@
             switch (_controller.FormStatemachine.State)
             {
                 case PlayerGhostState:
-                    _controller.Anim.Play("GhostJump");
+                    _controller.Anim.Play("GhostFall");
                     break;
 
                 case PlayerRobotState:
@@ -31,6 +33,27 @@
         public override void LogicUpdate()
         {
             base.LogicUpdate();
+
+            CornerCorrection();
+
+            if (_controller.FormStatemachine.State == _controller.GhostState)
+            {
+                switch (_controller.velocity.y)
+                {
+                    case >= 0:
+                        if (_controller.Anim.CurrentClipName() != "GhostJump")
+                        {
+                            _controller.Anim.Play("GhostJump");
+                        }
+                        break;
+                    case < 0:
+                        if (_controller.Anim.CurrentClipName() != "GhostFall")
+                        {
+                            _controller.Anim.Play("GhostFall");
+                        }
+                        break;
+                }
+            }
 
             if (_controller.canMove)
             {
@@ -48,31 +71,21 @@
             {
                 _controller.SetVelocityX(0f);
             }
+        }
 
-            // switch (_controller.FormStatemachine.State)
-            // {
-            //     case PlayerGhostState:
-            //         switch (_controller.velocity.y)
-            //         {
-            //             case >= 0:
-            //                 if (_controller.Anim.CurrentClipName() != "GhostJump")
-            //                 {
-            //                     _controller.Anim.Play("GhostJump");
-            //                 }
-            //                 break;
-            //             case < 0:
-            //                 if (_controller.Anim.CurrentClipName() != "GhostFall")
-            //                 {
-            //                     _controller.Anim.Play("GhostFall");
-            //                 }
-            //                 break;
-            //         }
-            //         break;
-            //
-            //     case PlayerRobotState:
-            //         _controller.Anim.Play("RobotIdle");
-            //         break;
-            // }
+        private void CornerCorrection()
+        {
+            var distanceToMove = _controller.Coll.CornerCorrectionDistance();
+
+            if (distanceToMove != 0f)
+            {
+                _controller.isCornerCorrecting = true;
+                _controller.CornerCorrect(distanceToMove);
+            }
+            else
+            {
+                _controller.isCornerCorrecting = false;
+            }
         }
     }
 }

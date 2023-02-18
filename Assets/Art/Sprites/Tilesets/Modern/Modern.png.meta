@@ -956,8 +956,8 @@ TextureImporter:
       name: Modern_36
       rect:
         serializedVersion: 2
-        x: 0
-        y: 64
+        x: 64
+        y: 80
         width: 16
         height: 16
       alignment: 0
@@ -977,8 +977,8 @@ TextureImporter:
       name: Modern_37
       rect:
         serializedVersion: 2
-        x: 16
-        y: 64
+        x: 80
+        y: 80
         width: 16
         height: 16
       alignment: 0
@@ -998,8 +998,8 @@ TextureImporter:
       name: Modern_38
       rect:
         serializedVersion: 2
-        x: 32
-        y: 64
+        x: 96
+        y: 80
         width: 16
         height: 16
       alignment: 0
@@ -1019,8 +1019,8 @@ TextureImporter:
       name: Modern_39
       rect:
         serializedVersion: 2
-        x: 48
-        y: 64
+        x: 112
+        y: 80
         width: 16
         height: 16
       alignment: 0
@@ -1040,8 +1040,8 @@ TextureImporter:
       name: Modern_40
       rect:
         serializedVersion: 2
-        x: 0
-        y: 48
+        x: 128
+        y: 80
         width: 16
         height: 16
       alignment: 0
@@ -1061,8 +1061,8 @@ TextureImporter:
       name: Modern_41
       rect:
         serializedVersion: 2
-        x: 16
-        y: 48
+        x: 144
+        y: 80
         width: 16
         height: 16
       alignment: 0
@@ -1082,8 +1082,8 @@ TextureImporter:
       name: Modern_42
       rect:
         serializedVersion: 2
-        x: 32
-        y: 48
+        x: 160
+        y: 80
         width: 16
         height: 16
       alignment: 0
@@ -1103,8 +1103,8 @@ TextureImporter:
       name: Modern_43
       rect:
         serializedVersion: 2
-        x: 48
-        y: 48
+        x: 0
+        y: 64
         width: 16
         height: 16
       alignment: 0
@@ -1124,8 +1124,8 @@ TextureImporter:
       name: Modern_44
       rect:
         serializedVersion: 2
-        x: 0
-        y: 32
+        x: 16
+        y: 64
         width: 16
         height: 16
       alignment: 0
@@ -1145,8 +1145,8 @@ TextureImporter:
       name: Modern_45
       rect:
         serializedVersion: 2
-        x: 16
-        y: 32
+        x: 32
+        y: 64
         width: 16
         height: 16
       alignment: 0
@@ -1166,8 +1166,8 @@ TextureImporter:
       name: Modern_46
       rect:
         serializedVersion: 2
-        x: 32
-        y: 32
+        x: 48
+        y: 64
         width: 16
         height: 16
       alignment: 0
@@ -1187,8 +1187,8 @@ TextureImporter:
       name: Modern_47
       rect:
         serializedVersion: 2
-        x: 48
-        y: 32
+        x: 64
+        y: 64
         width: 16
         height: 16
       alignment: 0
@@ -1208,8 +1208,8 @@ TextureImporter:
       name: Modern_48
       rect:
         serializedVersion: 2
-        x: 0
-        y: 16
+        x: 80
+        y: 64
         width: 16
         height: 16
       alignment: 0
@@ -1229,8 +1229,8 @@ TextureImporter:
       name: Modern_49
       rect:
         serializedVersion: 2
-        x: 16
-        y: 16
+        x: 96
+        y: 64
         width: 16
         height: 16
       alignment: 0
@@ -1250,8 +1250,8 @@ TextureImporter:
       name: Modern_50
       rect:
         serializedVersion: 2
-        x: 32
-        y: 16
+        x: 160
+        y: 64
         width: 16
         height: 16
       alignment: 0
@@ -1271,15 +1271,19 @@ TextureImporter:
       name: Modern_51
       rect:
         serializedVersion: 2
-        x: 48
-        y: 16
+        x: 0
+        y: 48
         width: 16
         height: 16
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -8, y: 8}
+        - {x: -8, y: -8}
+        - {x: 8, y: -8}
+        - {x: 8, y: 8}
       tessellationDetail: 0
       bones: []
       spriteID: e147a945050ade947afe397ecad4019f
@@ -1292,8 +1296,8 @@ TextureImporter:
       name: Modern_52
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
+        x: 16
+        y: 48
         width: 16
         height: 16
       alignment: 0
@@ -1313,6 +1317,257 @@ TextureImporter:
       name: Modern_53
       rect:
         serializedVersion: 2
+        x: 32
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape:
+      - - {x: -8, y: 8}
+        - {x: -8, y: -8}
+        - {x: 8, y: -8}
+        - {x: 8, y: 8}
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9a451c7ad41baa4d98956dfa4455bdc
+      internalID: -1735271208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Modern_54
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape:
+      - - {x: -8, y: 8}
+        - {x: -8, y: -8}
+        - {x: 8, y: -8}
+        - {x: 8, y: 8}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ffe23da627983441acfd6635b65ad50
+      internalID: 2133877465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Modern_55
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape:
+      - - {x: -8, y: 8}
+        - {x: -8, y: -8}
+        - {x: 8, y: -8}
+        - {x: 8, y: 8}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29eca1ffab1690c45a15ea45dcf6b34e
+      internalID: 60866556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Modern_56
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape:
+      - - {x: -8, y: 8}
+        - {x: -8, y: -8}
+        - {x: 8, y: -8}
+        - {x: 8, y: 8}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fecf43afdd3e2d4492fda67eefe1bcd
+      internalID: -997334865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Modern_57
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape:
+      - - {x: -8, y: 8}
+        - {x: -8, y: -8}
+        - {x: 8, y: -8}
+        - {x: 8, y: 8}
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9200831e491bda42ba5bb12ad8741f9
+      internalID: -1668606251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Modern_58
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d807ced0a4a16c46ac177d64c05fab8
+      internalID: 1155940112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Modern_59
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c5e0c875ec9f994795c832c663897af
+      internalID: -1796758504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Modern_60
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74314b1e941f9604f84ddd7b6d478c86
+      internalID: 770809399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Modern_61
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b596593d828478d47b32778c9802af17
+      internalID: -828577211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Modern_62
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc1b6add0bbd0e34482448b5b7aac453
+      internalID: -2093427850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Modern_63
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0e9f09edb8f1ed4abfb1d8ff808e2ce
+      internalID: -1385388380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Modern_64
+      rect:
+        serializedVersion: 2
         x: 16
         y: 0
         width: 16
@@ -1324,14 +1579,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d9a451c7ad41baa4d98956dfa4455bdc
-      internalID: -1735271208
+      spriteID: 1139d6d1c1f043342835774582b5a38e
+      internalID: -299301717
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Modern_54
+      name: Modern_65
       rect:
         serializedVersion: 2
         x: 32
@@ -1345,14 +1600,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3ffe23da627983441acfd6635b65ad50
-      internalID: 2133877465
+      spriteID: 20c80dda42567f54ebc21a5a5c14343b
+      internalID: 1868746877
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Modern_55
+      name: Modern_66
       rect:
         serializedVersion: 2
         x: 48
@@ -1366,8 +1621,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 29eca1ffab1690c45a15ea45dcf6b34e
-      internalID: 60866556
+      spriteID: e74d475a5d1fbb14fb59295a8b12a6ee
+      internalID: 61746608
       vertices: []
       indices: 
       edges: []
@@ -1391,6 +1646,7 @@ TextureImporter:
       Modern_52: 2125434928
       Modern_48: -1866695030
       Modern_51: -396599287
+      Modern_56: -997334865
       Modern_7: 2027692404
       Modern_38: -627571624
       Modern_12: 702469337
@@ -1400,11 +1656,14 @@ TextureImporter:
       Modern_10: -451120446
       Modern_39: 941089379
       Modern_16: -2014277713
+      Modern_59: -1796758504
       Modern_18: -1972723225
       Modern_42: -1515764791
       Modern_23: 1853824536
+      Modern_62: -2093427850
       Modern_8: -1136926450
       Modern_30: -284462741
+      Modern_65: 1868746877
       Modern_11: -1779701101
       Modern_28: 1900321806
       Modern_50: -1785680994
@@ -1420,14 +1679,20 @@ TextureImporter:
       Modern_20: -1338309801
       Modern_19: 708287226
       Modern_24: 359388461
+      Modern_57: -1668606251
+      Modern_64: -299301717
       Modern_44: -130286468
+      Modern_61: -828577211
+      Modern_63: -1385388380
       Modern_46: 346128045
       Modern_13: 612738825
       Modern_36: -6587500
+      Modern_60: 770809399
       Modern_6: -330567107
       Modern_47: 133598899
       Modern_0: 1158406262
       Modern_25: -975557191
+      Modern_66: 61746608
       Modern_1: -1020402007
       Modern_2: -685412367
       Modern_27: -1874061069
@@ -1438,6 +1703,7 @@ TextureImporter:
       Modern_54: 2133877465
       Modern_32: -1044905572
       Modern_5: 180947941
+      Modern_58: 1155940112
       Modern_40: -1630010585
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0

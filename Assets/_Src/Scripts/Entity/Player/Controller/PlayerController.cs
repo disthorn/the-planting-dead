@@ -37,6 +37,9 @@ namespace Brackeys9.Entity.Player
         [SerializeField]
         private UnityEvent _reloaded;
 
+        public bool isCornerCorrecting;
+        public bool canCornerCorrect;
+
         public PlayerData Data
         {
             get => _data;
@@ -64,6 +67,10 @@ namespace Brackeys9.Entity.Player
         public SpriteRenderer Sprite { get; private set; }
 
         public Animator Anim { get; private set; }
+
+        public PlayerAudioController Audio { get; private set; }
+
+        public ParticleSystem ParticleSystem { get; private set; }
 
         public RuntimeAnimatorController RobotAnim
         {
@@ -105,6 +112,8 @@ namespace Brackeys9.Entity.Player
             Input = GetComponent<PlayerInputHandler>();
             Sprite = GetComponent<SpriteRenderer>();
             Anim = GetComponent<Animator>();
+            Audio = GetComponent<PlayerAudioController>();
+            ParticleSystem = GetComponentInChildren<ParticleSystem>();
 
             Coll.collisionMask = _data.ghostCollisionMask;
 
@@ -128,6 +137,9 @@ namespace Brackeys9.Entity.Player
             {
                 robot = GameObject.FindGameObjectsWithTag("Robot")[0].transform;
             }
+
+            Coll.Coll.faceDir = 1;
+            Coll.canCornerCorrect = true;
         }
 
         private void EnableMovement()
@@ -261,8 +273,19 @@ namespace Brackeys9.Entity.Player
 
         private void RestrictVelocity()
         {
-            if (Coll.Coll.below || Coll.Coll.above)
+            if (Coll.Coll.below)
+            {
                 SetVelocityY(0f);
+            }
+
+            if (Coll.Coll.above && !isCornerCorrecting)
+            {
+                SetVelocityY(0f);
+            }
+            else if (Coll.Coll.above)
+            {
+                SetVelocityY(velocity.y);
+            }
 
             if (velocity.y < -30)
                 SetVelocityY(-30f);
@@ -495,6 +518,12 @@ namespace Brackeys9.Entity.Player
                     + new Vector3(_plantOffset.x * Coll.Coll.faceDir, _plantOffset.y),
                 new Vector3(0.2f, 0.2f, 0.2f)
             );
+        }
+
+        public void CornerCorrect(float distance)
+        {
+            transform.position += new Vector3(distance, 0, 0);
+            Coll.canCornerCorrect = true;
         }
     }
 }

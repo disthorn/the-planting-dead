@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 395552198166958989}
   m_Layer: 3
   m_Name: Moving Platform
-  m_TagString: MovingPlatform
+  m_TagString: Metal
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -101,3 +101,4 @@ MonoBehaviour:
   _cyclic: 0
   _waitTime: 0
   _easeAmount: 0
+  _isControlled: 0

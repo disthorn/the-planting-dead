@@ -29,6 +29,11 @@ namespace Brackeys9.Entity
         private float _percentBetweenWaypoints;
         private float _nextMoveTime;
 
+        [SerializeField]
+        private bool _isControlled;
+
+        private bool _shouldMove;
+
         private List<PassengerMovement> passengerMovement;
 
         private Dictionary<Transform, IMovable> _passengerDictionary =
@@ -43,6 +48,11 @@ namespace Brackeys9.Entity
             {
                 _globalWaypoints[i] = _localWaypoints[i] + transform.position;
             }
+        }
+
+        public void ShouldMove()
+        {
+            _shouldMove = true;
         }
 
         public override void Update()
@@ -71,7 +81,7 @@ namespace Brackeys9.Entity
 
         private Vector3 CalculatePlatformMovement()
         {
-            if (Time.time < _nextMoveTime)
+            if (Time.time < _nextMoveTime || (_isControlled && !_shouldMove))
             {
                 return Vector3.zero;
             }
@@ -82,6 +92,16 @@ namespace Brackeys9.Entity
                 _globalWaypoints[_fromWaypointIndex],
                 _globalWaypoints[toWaypointIndex]
             );
+
+            if (_isControlled)
+            {
+                if (Vector2.Distance(transform.position, _globalWaypoints[toWaypointIndex]) < 0.05f)
+                {
+                    transform.position = _globalWaypoints[toWaypointIndex];
+                    _shouldMove = false;
+                }
+            }
+
             _percentBetweenWaypoints += Time.deltaTime * _speed / distanceBetweenWaypoints;
             _percentBetweenWaypoints = Mathf.Clamp01(_percentBetweenWaypoints);
             var easedPercentBetweenWaypoints = Ease(_percentBetweenWaypoints);

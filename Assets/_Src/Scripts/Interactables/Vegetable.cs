@@ -4,6 +4,15 @@ namespace Brackeys9.Entity
 {
     public class Vegetable : EntityRaycastController, IInteractable, IMovable
     {
+        private enum State
+        {
+            ground,
+            air
+        }
+
+        [SerializeField]
+        private State _state;
+
         public Sprite highlightSprite;
         public Sprite sprite;
 
@@ -20,7 +29,7 @@ namespace Brackeys9.Entity
         [SerializeField]
         private Vector2 _offset;
 
-        public CollisionInfo Coll;
+        private CollisionInfo _coll;
 
         public Vector2 velocity;
 
@@ -28,12 +37,31 @@ namespace Brackeys9.Entity
 
         private Rigidbody2D _rb;
 
+        [SerializeField]
+        private FMODUnity.EventReference _land;
+
+        private float _material;
+
         public bool canInteract { get; set; }
 
-        private void Start()
+        private bool _canPlaySound;
+
+        public override void Awake()
         {
+            base.Awake();
+
+            _state = State.ground;
+
+            _canPlaySound = false;
+
+            Invoke(nameof(CanPlaySound), 0.2f);
+
             if (_spawner == null)
-                return;
+            {
+                _spawner = GameObject
+                    .FindGameObjectWithTag("VegetableSpawner")
+                    .GetComponent<VegetableSpawner>();
+            }
 
             _rb = GetComponent<Rigidbody2D>();
 
@@ -42,6 +70,29 @@ namespace Brackeys9.Entity
             _sprite = GetComponent<SpriteRenderer>();
 
             canInteract = true;
+        }
+
+        private void CanPlaySound() => _canPlaySound = true;
+
+        public override void Update()
+        {
+            base.Update();
+
+            ChangeState();
+        }
+
+        private void ChangeState()
+        {
+            if (_state == State.air && _coll.below && canInteract && _canPlaySound)
+            {
+                var land = FMODUnity.RuntimeManager.CreateInstance(_land);
+
+                land.setParameterByName(nameof(Material), _material);
+                land.start();
+                land.release();
+            }
+
+            _state = _coll.below ? State.ground : State.air;
         }
 
         protected void FixedUpdate()
@@ -69,11 +120,11 @@ namespace Brackeys9.Entity
         public void Move(Vector2 velocity, bool standingOnPlatform)
         {
             UpdateRaycastOrigins();
-            Coll.Reset();
-            Coll.velocityOld = velocity;
+            _coll.Reset();
+            _coll.velocityOld = velocity;
 
             if (Mathf.Abs(velocity.x) > 0.01f)
-                Coll.faceDir = (int)Mathf.Sign(velocity.x);
+                _coll.faceDir = (int)Mathf.Sign(velocity.x);
 
             HorizontalCollision(ref velocity);
 
@@ -81,6 +132,11 @@ namespace Brackeys9.Entity
                 VerticalCollision(ref velocity);
 
             transform.Translate(velocity);
+
+            if (standingOnPlatform)
+            {
+                _coll.below = true;
+            }
         }
 
         private void ApplyGravity()
@@ -97,12 +153,12 @@ namespace Brackeys9.Entity
 
         private void RestrictVelocity()
         {
-            if (Coll.above)
+            if (_coll.above)
             {
                 velocity.y = 0;
             }
 
-            if (Coll.below)
+            if (_coll.below)
             {
                 velocity = Vector2.zero;
             }
@@ -113,7 +169,7 @@ namespace Brackeys9.Entity
 
         private void HorizontalCollision(ref Vector2 velocity)
         {
-            var dirX = Coll.faceDir;
+            var dirX = _coll.faceDir;
             var rayLength = Mathf.Abs(velocity.x) + _skinWidth;
 
             if (Mathf.Abs(velocity.x) < (_skinWidth))
@@ -145,8 +201,8 @@ namespace Brackeys9.Entity
                 velocity.x = (hit.distance - _skinWidth) * dirX;
                 rayLength = hit.distance;
 
-                Coll.left = dirX == -1;
-                Coll.right = dirX == 1;
+                _coll.left = dirX == -1;
+                _coll.right = dirX == 1;
             }
         }
 
@@ -167,11 +223,20 @@ namespace Brackeys9.Entity
                 if (!hit)
                     continue;
 
+                if (hit.collider.CompareTag("Ground"))
+                {
+                    _material = 2;
+                }
+                else if (hit.collider.CompareTag("Metal"))
+                {
+                    _material = 1;
+                }
+
                 velocity.y = (hit.distance - _skinWidth) * dirY;
                 rayLength = hit.distance;
 
-                Coll.below = dirY == -1;
-                Coll.above = dirY == 1;
+                _coll.below = dirY == -1;
+                _coll.above = dirY == 1;
             }
         }
 

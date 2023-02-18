@@ -10,6 +10,10 @@ TagManager:
   - MovingPlatform
   - Door
   - LevelManager
+  - VegetableSpawner
+  - RobotSpawner
+  - Metal
+  - Ground
   layers:
   - Default
   - TransparentFX

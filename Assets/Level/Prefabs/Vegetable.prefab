@@ -50,6 +50,7 @@ MonoBehaviour:
   bc: {fileID: 1489828919}
   _horizontalRayCount: 4
   _verticalRayCount: 4
+  _state: 0
   highlightSprite: {fileID: 21300000, guid: 68440c07040b14e498d2c9c1894c588c, type: 3}
   sprite: {fileID: 21300000, guid: 31afcf40d16956449bd0baacca351f7c, type: 3}
   doPhysics: 1
@@ -60,6 +61,13 @@ MonoBehaviour:
   collisionMask:
     serializedVersion: 2
     m_Bits: 72
+  _land:
+    Guid:
+      Data1: 16740454
+      Data2: 1106572794
+      Data3: -278143605
+      Data4: -1420860501
+    Path: event:/SFX/Plant/Land
 --- !u!212 &8515210814245825729
 SpriteRenderer:
   m_ObjectHideFlags: 0

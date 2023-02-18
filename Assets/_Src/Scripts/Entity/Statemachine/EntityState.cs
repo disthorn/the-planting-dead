@@ -6,7 +6,7 @@ namespace Brackeys9.Entity
     {
         public string stateName;
 
-        protected float _startTime;
+        public float startTime;
 
         protected bool _exitingState;
 
@@ -15,7 +15,7 @@ namespace Brackeys9.Entity
         public virtual void Enter()
         {
             _exitingState = false;
-            _startTime = Time.time;
+            startTime = Time.time;
         }
 
         public virtual void Exit()

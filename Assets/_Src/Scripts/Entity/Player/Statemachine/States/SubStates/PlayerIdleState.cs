@@ -54,31 +54,29 @@ namespace Brackeys9.Entity.Player
             }
         }
 
-        public override void LogicUpdate()
+        private void IdleAnims()
         {
-            base.LogicUpdate();
-
             if (_controller.FormStatemachine.State == _controller.GhostState)
             {
-                if (Time.time - _startTime > _minTime && _shouldGlitch)
+                if (Time.time - startTime > _minTime && _shouldGlitch)
                 {
                     _controller.Anim.Play("GhostIdle2");
                     _shouldGlitch = false;
                 }
-                else if (Time.time - _startTime > _maxTime && _shouldShrug)
+                else if (Time.time - startTime > _maxTime && _shouldShrug)
                 {
-                    _controller.Anim.Play("GhostIdle3");
+                    _controller.Anim.Play("GhostIdle2");
                     _shouldShrug = false;
                 }
             }
             else if (_controller.FormStatemachine.State == _controller.RobotState)
             {
-                if (Time.time - _startTime > _minTime && _shouldLookAround)
+                if (Time.time - startTime > _minTime && _shouldLookAround)
                 {
                     _controller.Anim.Play("RobotIdle2");
                     _shouldLookAround = false;
                 }
-                else if (Time.time - _startTime > _maxTime && _shouldWonder)
+                else if (Time.time - startTime > _maxTime && _shouldWonder)
                 {
                     _controller.Anim.Play("RobotIdle3");
                     _shouldWonder = false;
@@ -86,17 +84,24 @@ namespace Brackeys9.Entity.Player
             }
             else if (_controller.FormStatemachine.State == _controller.CarryState)
             {
-                if (Time.time - _startTime > _minTime && _shouldTapFoot)
+                if (Time.time - startTime > _minTime && _shouldTapFoot)
                 {
                     _controller.Anim.Play("CarryIdle2");
                     _shouldTapFoot = false;
                 }
-                if (Time.time - _startTime > _maxTime && _shouldBall)
+                if (Time.time - startTime > _maxTime && _shouldBall)
                 {
                     _controller.Anim.Play("CarryIdle3");
                     _shouldBall = false;
                 }
             }
+        }
+
+        public override void LogicUpdate()
+        {
+            base.LogicUpdate();
+
+            IdleAnims();
         }
     }
 }

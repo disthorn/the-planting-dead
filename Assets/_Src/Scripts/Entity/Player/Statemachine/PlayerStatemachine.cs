@@ -44,6 +44,11 @@ namespace Brackeys9.Entity.Player
                     {
                         ChangeState(_controller.InAirState);
                     }
+
+                    if (!_controller.canMove)
+                    {
+                        ChangeState(_controller.IdleState);
+                    }
                     break;
                 case PlayerAbilityState:
                     if (!_controller.JumpState.isAbilityDone)
@@ -105,6 +110,15 @@ namespace Brackeys9.Entity.Player
                         else
                         {
                             ChangeState(_controller.MoveState);
+                        }
+
+                        if (
+                            _controller.velocity.y < 0.01f
+                            && Time.time - _controller.InAirState.startTime > 0.05f
+                        )
+                        {
+                            _controller.ParticleSystem.Play();
+                            _controller.Audio.OnLand();
                         }
                     }
                     break;

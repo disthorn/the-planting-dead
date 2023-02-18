@@ -9,6 +9,9 @@ namespace Brackeys9
         [SerializeField]
         private SpriteRenderer _sprite;
 
+        [SerializeField]
+        private FMODUnity.EventReference _pop;
+
         private void Awake()
         {
             if (_sprite == null)
@@ -34,6 +37,11 @@ namespace Brackeys9
 
             _sprite.GetComponent<Vegetable>().canInteract = true;
             _sprite.enabled = true;
+        }
+
+        private void PlaySound()
+        {
+            FMODUnity.RuntimeManager.PlayOneShot(_pop);
         }
     }
 }

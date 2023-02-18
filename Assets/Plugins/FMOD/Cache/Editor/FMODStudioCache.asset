@@ -1,5 +1,29 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-7343832640279459682
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Land/Material
+  m_EditorClassIdentifier: 
+  Name: Material
+  StudioPath: 
+  Min: 1
+  Max: 2
+  Default: 1
+  ID:
+    data1: 576017551
+    data2: 1005863723
+  Type: 0
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16,14 +40,22 @@ MonoBehaviour:
   - {fileID: 180018192914344169}
   - {fileID: 8333155015350208111}
   - {fileID: 5292163842464251639}
+  - {fileID: 3385610995053895336}
+  - {fileID: 3721856046629940228}
   EditorEvents:
   - {fileID: 1538485730315623102}
+  - {fileID: 5213156852350837846}
+  - {fileID: 5295896035176145285}
+  - {fileID: 3262251258736002954}
+  - {fileID: 8467968572239745561}
+  - {fileID: 7707606069302628961}
+  - {fileID: 6257523121613710282}
   EditorParameters: []
   MasterBanks:
   - {fileID: 8333155015350208111}
   StringsBanks:
   - {fileID: 180018192914344169}
-  cacheTime: 638119197083314060
+  cacheTime: 638123464813926507
   cacheVersion: 131601
 --- !u!114 &180018192914344169
 MonoBehaviour:
@@ -40,10 +72,10 @@ MonoBehaviour:
   Path: Assets/Sound/FMOD/Brackeys9/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638119197082818634
+  lastModified: 638123464813356020
   FileSizes:
   - Name: Desktop
-    Value: 814
+    Value: 1258
   Exists: 1
 --- !u!114 &1538485730315623102
 MonoBehaviour:
@@ -68,10 +100,106 @@ MonoBehaviour:
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
+  Parameters:
+  - {fileID: 5663384289046639519}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 347
+--- !u!114 &3262251258736002954
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Player/Land
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/Player/Land
+  Guid:
+    Data1: 760823837
+    Data2: 1146767153
+    Data3: -630426726
+    Data4: 1059618264
+  Banks:
+  - {fileID: 5292163842464251639}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters:
+  - {fileID: 6592822544999406855}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 423
+--- !u!114 &3385610995053895336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Ambiance.bank
+  m_EditorClassIdentifier: 
+  Path: Assets/Sound/FMOD/Brackeys9/Build/Desktop/Ambiance.bank
+  Name: Ambiance
+  StudioPath: bank:/Ambiance
+  lastModified: 638123464813901483
+  FileSizes:
+  - Name: Desktop
+    Value: 384544
+  Exists: 1
+--- !u!114 &3721856046629940228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Music.bank
+  m_EditorClassIdentifier: 
+  Path: Assets/Sound/FMOD/Brackeys9/Build/Desktop/Music.bank
+  Name: Music
+  StudioPath: bank:/Music
+  lastModified: 638123464813926507
+  FileSizes:
+  - Name: Desktop
+    Value: 494
+  Exists: 1
+--- !u!114 &5213156852350837846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Ambiance/Ocean
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/Ambiance/Ocean
+  Guid:
+    Data1: -984072867
+    Data2: 1185399160
+    Data3: 417233297
+    Data4: 173115752
+  Banks:
+  - {fileID: 3385610995053895336}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 98
+  Length: 33000
 --- !u!114 &5292163842464251639
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -87,11 +215,140 @@ MonoBehaviour:
   Path: Assets/Sound/FMOD/Brackeys9/Build/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 638119197083314060
+  lastModified: 638123464813711326
   FileSizes:
   - Name: Desktop
-    Value: 3104
+    Value: 40064
   Exists: 1
+--- !u!114 &5295896035176145285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Player/Jump
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/Player/Jump
+  Guid:
+    Data1: -1766535015
+    Data2: 1085466483
+    Data3: -742764160
+    Data4: -1389015487
+  Banks:
+  - {fileID: 5292163842464251639}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 344
+--- !u!114 &5663384289046639519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Footstep/Material
+  m_EditorClassIdentifier: 
+  Name: Material
+  StudioPath: 
+  Min: 1
+  Max: 2
+  Default: 1
+  ID:
+    data1: 576017551
+    data2: 1005863723
+  Type: 0
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
+--- !u!114 &6257523121613710282
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Player/Throw
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/Player/Throw
+  Guid:
+    Data1: 585701035
+    Data2: 1259395699
+    Data3: -1779043656
+    Data4: 1704272065
+  Banks:
+  - {fileID: 5292163842464251639}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 314
+--- !u!114 &6592822544999406855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Land/Material
+  m_EditorClassIdentifier: 
+  Name: Material
+  StudioPath: 
+  Min: 1
+  Max: 2
+  Default: 1
+  ID:
+    data1: 576017551
+    data2: 1005863723
+  Type: 0
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
+--- !u!114 &7707606069302628961
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Plant/Pop
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/Plant/Pop
+  Guid:
+    Data1: 802293685
+    Data2: 1272463919
+    Data3: -1857143127
+    Data4: -363569407
+  Banks:
+  - {fileID: 5292163842464251639}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 230
 --- !u!114 &8333155015350208111
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -107,8 +364,36 @@ MonoBehaviour:
   Path: Assets/Sound/FMOD/Brackeys9/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638119197082803621
+  lastModified: 638123464813341005
   FileSizes:
   - Name: Desktop
-    Value: 1036
+    Value: 1194
   Exists: 1
+--- !u!114 &8467968572239745561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Plant/Land
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/Plant/Land
+  Guid:
+    Data1: 16740454
+    Data2: 1106572794
+    Data3: -278143605
+    Data4: -1420860501
+  Banks:
+  - {fileID: 5292163842464251639}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters:
+  - {fileID: -7343832640279459682}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 428

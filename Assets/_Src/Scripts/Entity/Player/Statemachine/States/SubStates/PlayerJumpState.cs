@@ -12,6 +12,10 @@
         {
             base.Enter();
 
+            _controller.Audio.OnJump();
+
+            _controller.ParticleSystem.Play();
+
             _controller.SetVelocityY(_data.maxJumpVelocity);
 
             isAbilityDone = true;

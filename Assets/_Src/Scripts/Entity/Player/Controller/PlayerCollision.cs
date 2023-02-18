@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -17,6 +18,13 @@ namespace Brackeys9.Entity.Player
 
         [SerializeField]
         private LayerMask _highlightMask;
+
+        [SerializeField]
+        private Vector2 _offset;
+
+        public bool canCornerCorrect;
+
+        public float Material { get; private set; }
 
         public void HorizontalCollision(ref Vector2 velocity)
         {
@@ -41,7 +49,7 @@ namespace Brackeys9.Entity.Player
                     collisionMask
                 );
 
-                Debug.DrawRay(rayOrigin, Vector2.right * dirX, Color.green);
+                // Debug.DrawRay(rayOrigin, Vector2.right * dirX, Color.green);
 
                 if (!hit)
                     continue;
@@ -98,10 +106,19 @@ namespace Brackeys9.Entity.Player
                 rayOrigin += Vector2.right * (_verticalRaySpacing * i + velocity.x);
                 var hit = Physics2D.Raycast(rayOrigin, Vector2.up * dirY, rayLength, collisionMask);
 
-                Debug.DrawRay(rayOrigin, Vector2.up * dirY, Color.green);
+                // Debug.DrawRay(rayOrigin, Vector2.up * dirY, Color.green);
 
                 if (!hit)
                     continue;
+
+                if (hit.collider.CompareTag("Ground"))
+                {
+                    Material = 2;
+                }
+                else if (hit.collider.CompareTag("Metal"))
+                {
+                    Material = 1;
+                }
 
                 velocity.y = (hit.distance - _skinWidth) * dirY;
                 rayLength = hit.distance;
@@ -166,6 +183,12 @@ namespace Brackeys9.Entity.Player
 
             Coll.slopeAngle = slopeAngle;
             Coll.slopeNormal = slopeNormal;
+        }
+
+        public RaycastHit2D CheckMaterial()
+        {
+            var hit = Physics2D.Raycast(transform.position, Vector2.down, 1f, collisionMask);
+            return hit;
         }
 
         public void DescendSlope(ref Vector2 velocity)
@@ -238,7 +261,6 @@ namespace Brackeys9.Entity.Player
                 0.4f,
                 _robotMask
             );
-            //return Physics2D.RaycastAll(rayOrigin, Vector2.right * Coll.faceDir, 0.8f);
         }
 
         public RaycastHit2D PlantRaycastHit()
@@ -255,17 +277,7 @@ namespace Brackeys9.Entity.Player
                 0.4f,
                 _plantMask
             );
-            //return Physics2D.RaycastAll(rayOrigin, Vector2.right * Coll.faceDir, 0.3f);
         }
-
-        // public RaycastHit2D HighlightRaycastHit()
-        // {
-        //     var rayOrigin = new Vector2(
-        //         Coll.faceDir == 1 ? bc.bounds.max.x + 0.2f : bc.bounds.min.x - 0.2f,
-        //         bc.bounds.center.y - 0.2f
-        //     );
-        //     return Physics2D.Raycast(rayOrigin, Vector2.right * Coll.faceDir, highlightRayLength);
-        // }
 
         public RaycastHit2D HighlightRaycastHit()
         {
@@ -284,13 +296,129 @@ namespace Brackeys9.Entity.Player
             );
         }
 
+        public float CornerCorrectionDistance()
+        {
+            if (!canCornerCorrect)
+                return 0f;
+
+            switch (Coll.faceDir)
+            {
+                case -1:
+                {
+                    var hitFarRightOrigin = new Vector2(
+                        _raycastOrigins.topRight.x,
+                        _raycastOrigins.topRight.y
+                    );
+
+                    var hitRightOrigin =
+                        new Vector2(_raycastOrigins.topRight.x, _raycastOrigins.topRight.y)
+                        - _offset;
+
+                    var hitFarRight = Physics2D.Raycast(
+                        hitFarRightOrigin,
+                        Vector2.up,
+                        0.2f,
+                        collisionMask
+                    );
+                    var hitRight = Physics2D.Raycast(
+                        hitRightOrigin,
+                        Vector2.up,
+                        0.2f,
+                        collisionMask
+                    );
+
+                    if (!hitRight && hitFarRight)
+                    {
+                        var origin = new Vector2(hitRightOrigin.x, hitFarRight.point.y);
+
+                        var hit = Physics2D.Raycast(origin, Vector2.right, 0.5f, collisionMask);
+
+                        if (!hit)
+                            return 0f;
+
+                        canCornerCorrect = false;
+                        return -Mathf.Abs(hitFarRight.point.x - hit.point.x);
+                    }
+
+                    break;
+                }
+                case 1:
+                {
+                    var hitFarLeftOrigin = new Vector2(
+                        _raycastOrigins.topLeft.x,
+                        _raycastOrigins.topLeft.y
+                    );
+
+                    var hitLeftOrigin =
+                        new Vector2(_raycastOrigins.topLeft.x, _raycastOrigins.topLeft.y) + _offset;
+
+                    var hitFarLeft = Physics2D.Raycast(
+                        hitFarLeftOrigin,
+                        Vector2.up,
+                        0.2f,
+                        collisionMask
+                    );
+                    var hitLeft = Physics2D.Raycast(hitLeftOrigin, Vector2.up, 0.2f, collisionMask);
+
+                    if (!hitLeft && hitFarLeft)
+                    {
+                        var origin = new Vector2(hitLeftOrigin.x, hitFarLeft.point.y);
+
+                        var hit = Physics2D.Raycast(origin, Vector2.left, 0.5f, collisionMask);
+
+                        if (!hit)
+                            return 0f;
+
+                        canCornerCorrect = false;
+                        return Mathf.Abs(hitFarLeft.point.x - hit.point.x);
+                    }
+
+                    break;
+                }
+            }
+
+            return 0f;
+        }
+
         private void OnDrawGizmos()
         {
-            var rayOrigin = new Vector2(
-                Coll.faceDir == 1 ? bc.bounds.max.x + 0.2f : bc.bounds.min.x - 0.2f,
-                bc.bounds.center.y - 0.2f
-            );
-            Gizmos.DrawCube(rayOrigin, new Vector2(0.8f, 1f));
+            switch (Coll.faceDir)
+            {
+                case -1:
+                    Gizmos.DrawRay(
+                        new Vector2(
+                            _raycastOrigins.topRight.x + _skinWidth,
+                            _raycastOrigins.topRight.y
+                        ),
+                        Vector2.up
+                    );
+
+                    Gizmos.DrawRay(
+                        new Vector2(
+                            _raycastOrigins.topRight.x + _skinWidth,
+                            _raycastOrigins.topRight.y
+                        ) - _offset,
+                        Vector2.up
+                    );
+                    break;
+                case 1:
+                    Gizmos.DrawRay(
+                        new Vector2(
+                            _raycastOrigins.topLeft.x - _skinWidth,
+                            _raycastOrigins.topLeft.y
+                        ),
+                        Vector2.up
+                    );
+
+                    Gizmos.DrawRay(
+                        new Vector2(
+                            _raycastOrigins.topLeft.x - _skinWidth,
+                            _raycastOrigins.topLeft.y
+                        ) + _offset,
+                        Vector2.up
+                    );
+                    break;
+            }
         }
 
         [System.Serializable]
