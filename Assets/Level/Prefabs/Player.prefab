@@ -66,7 +66,6 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   isCornerCorrecting: 0
-  canCornerCorrect: 0
   _ghostAnimator: {fileID: 9100000, guid: 98c28609b40b6ef4c94064ca4aa820aa, type: 2}
   _robotAnimator: {fileID: 9100000, guid: aea3b8c952d37824891e83064f4a7449, type: 2}
   _carryAnimator: {fileID: 9100000, guid: a1375cc10c33f7d4f90261f10b777cd9, type: 2}
@@ -152,6 +151,20 @@ MonoBehaviour:
       Data3: -1779043656
       Data4: 1704272065
     Path: event:/SFX/Player/Throw
+  _robot:
+    Guid:
+      Data1: 1583898642
+      Data2: 1165504317
+      Data3: -479415901
+      Data4: -835182289
+    Path: event:/SFX/Player/Robot
+  _robotOff:
+    Guid:
+      Data1: -823129074
+      Data2: 1083804780
+      Data3: 158656144
+      Data4: 884316502
+    Path: event:/SFX/Player/RobotOff
 --- !u!212 &913799534300471580
 SpriteRenderer:
   m_ObjectHideFlags: 0

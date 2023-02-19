@@ -51,6 +51,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 149000
+--- !u!114 &-428654271848376138
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Player/Robot
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/Player/Robot
+  Guid:
+    Data1: 1583898642
+    Data2: 1165504317
+    Data3: -479415901
+    Data4: -835182289
+  Banks:
+  - {fileID: 5292163842464251639}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 281
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -78,12 +105,15 @@ MonoBehaviour:
   - {fileID: 7707606069302628961}
   - {fileID: 6257523121613710282}
   - {fileID: -1182653720936597420}
+  - {fileID: -428654271848376138}
+  - {fileID: 4238865581700415126}
+  - {fileID: 3222927887820922134}
   EditorParameters: []
   MasterBanks:
   - {fileID: 8333155015350208111}
   StringsBanks:
   - {fileID: 180018192914344169}
-  cacheTime: 638123738901510826
+  cacheTime: 638123918480740162
   cacheVersion: 131601
 --- !u!114 &180018192914344169
 MonoBehaviour:
@@ -100,10 +130,10 @@ MonoBehaviour:
   Path: Assets/Sound/FMOD/Brackeys9/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638123738900880284
+  lastModified: 638123918480019538
   FileSizes:
   - Name: Desktop
-    Value: 1314
+    Value: 1428
   Exists: 1
 --- !u!114 &1538485730315623102
 MonoBehaviour:
@@ -133,6 +163,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 347
+--- !u!114 &3222927887820922134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Win
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/Win
+  Guid:
+    Data1: -603634013
+    Data2: 1091124423
+    Data3: 1003638694
+    Data4: -1826508495
+  Banks:
+  - {fileID: 5292163842464251639}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 2188
 --- !u!114 &3262251258736002954
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -176,7 +233,7 @@ MonoBehaviour:
   Path: Assets/Sound/FMOD/Brackeys9/Build/Desktop/Ambiance.bank
   Name: Ambiance
   StudioPath: bank:/Ambiance
-  lastModified: 638123738901310654
+  lastModified: 638123918480519980
   FileSizes:
   - Name: Desktop
     Value: 384672
@@ -196,11 +253,38 @@ MonoBehaviour:
   Path: Assets/Sound/FMOD/Brackeys9/Build/Desktop/Music.bank
   Name: Music
   StudioPath: bank:/Music
-  lastModified: 638123738901510826
+  lastModified: 638123918480740162
   FileSizes:
   - Name: Desktop
     Value: 1776288
   Exists: 1
+--- !u!114 &4238865581700415126
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Player/RobotOff
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/Player/RobotOff
+  Guid:
+    Data1: -823129074
+    Data2: 1083804780
+    Data3: 158656144
+    Data4: 884316502
+  Banks:
+  - {fileID: 5292163842464251639}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 500
 --- !u!114 &5213156852350837846
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -243,10 +327,10 @@ MonoBehaviour:
   Path: Assets/Sound/FMOD/Brackeys9/Build/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 638123738901120490
+  lastModified: 638123918480329811
   FileSizes:
   - Name: Desktop
-    Value: 41248
+    Value: 103424
   Exists: 1
 --- !u!114 &5295896035176145285
 MonoBehaviour:
@@ -392,7 +476,7 @@ MonoBehaviour:
   Path: Assets/Sound/FMOD/Brackeys9/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638123738900865273
+  lastModified: 638123918480009535
   FileSizes:
   - Name: Desktop
     Value: 1194

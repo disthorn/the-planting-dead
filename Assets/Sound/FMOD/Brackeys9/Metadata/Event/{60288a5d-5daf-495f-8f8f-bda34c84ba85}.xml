@@ -122,7 +122,7 @@
 			<value>0.34749999999999998</value>
 		</property>
 		<property name="volume">
-			<value>-6</value>
+			<value>-3</value>
 		</property>
 		<relationship name="modulators">
 			<destination>{0bd65bdd-ac66-4f09-b575-5fb3b0aa755c}</destination>
@@ -157,9 +157,6 @@
 	<object class="SingleSound" id="{7240ae3b-f80d-4c9c-a8a3-dc0398dc178a}">
 		<property name="length">
 			<value>0.31560416666666669</value>
-		</property>
-		<property name="volume">
-			<value>-2</value>
 		</property>
 		<relationship name="modulators">
 			<destination>{f1e4c828-fac5-4a56-9728-82ba95274024}</destination>

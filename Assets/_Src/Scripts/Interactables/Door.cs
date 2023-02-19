@@ -7,7 +7,7 @@ namespace Brackeys9
     {
         private BoxCollider2D _bc;
 
-        private Vector2 _startPoint = Vector2.zero;
+        private Vector2 _startPoint;
 
         private Vector2 _endPoint = new Vector2(0f, 3f);
 
@@ -25,7 +25,9 @@ namespace Brackeys9
         {
             _bc = GetComponent<BoxCollider2D>();
 
-            _nextPos = Vector2.zero;
+            _startPoint = _door.localPosition;
+
+            _nextPos = _startPoint;
         }
 
         private void FixedUpdate()
@@ -47,7 +49,7 @@ namespace Brackeys9
 
         public void Close()
         {
-            _nextPos = _startPoint;
+            _nextPos = Vector2.zero;
 
             EnableCollision();
         }

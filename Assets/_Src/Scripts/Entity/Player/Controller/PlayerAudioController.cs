@@ -20,9 +20,25 @@ namespace Brackeys9.Entity.Player
         [SerializeField]
         private EventReference _throw;
 
+        [SerializeField]
+        private EventReference _robot;
+
+        [SerializeField]
+        private EventReference _robotOff;
+
         private void Awake()
         {
             _coll = GetComponent<PlayerCollision>();
+        }
+
+        public void OnRobotOff()
+        {
+            RuntimeManager.PlayOneShot(_robotOff);
+        }
+
+        public void OnRobot()
+        {
+            RuntimeManager.PlayOneShot(_robot);
         }
 
         public void OnFootstep()

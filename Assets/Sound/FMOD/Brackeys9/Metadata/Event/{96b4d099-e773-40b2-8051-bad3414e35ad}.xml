@@ -93,7 +93,7 @@
 			<value>0.34435416666666668</value>
 		</property>
 		<property name="volume">
-			<value>-2</value>
+			<value>4</value>
 		</property>
 		<relationship name="modulators">
 			<destination>{5072a714-5b8e-4357-a59a-97d7a62ffd37}</destination>

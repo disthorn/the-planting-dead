@@ -95,6 +95,9 @@
 		<property name="timelockedOffset">
 			<value>0.029999999999999999</value>
 		</property>
+		<property name="volume">
+			<value>6</value>
+		</property>
 		<relationship name="modulators">
 			<destination>{1c19d4a7-a84a-45c3-80e5-d28dcf4a37cf}</destination>
 			<destination>{0d635c66-94ae-49ef-93a0-aef93ee6e9c3}</destination>

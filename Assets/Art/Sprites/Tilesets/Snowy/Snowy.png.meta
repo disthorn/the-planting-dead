@@ -517,6 +517,48 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Snowy_19
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81b4763d178c977449e222c0c96e1bd1
+      internalID: 230610481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snowy_20
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 585c6de66abd8924a9c6968d62f8a33a
+      internalID: -655275893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -535,10 +577,12 @@ TextureImporter:
       Snowy_3: 373534667
       Snowy_2: 1963043953
       Snowy_7: -2035192969
+      Snowy_20: -655275893
       Snowy_12: 130254475
       Snowy_11: -704855391
       Snowy_14: 1450427589
       Snowy_17: 469682250
+      Snowy_19: 230610481
       Snowy_8: -1738602513
       Snowy_18: -463047336
       Snowy_1: 887341506

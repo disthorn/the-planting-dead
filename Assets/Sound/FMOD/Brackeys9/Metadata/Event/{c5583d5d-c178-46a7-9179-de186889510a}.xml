@@ -96,7 +96,7 @@
 			<value>33</value>
 		</property>
 		<property name="volume">
-			<value>-2</value>
+			<value>-4</value>
 		</property>
 		<relationship name="audioFile">
 			<destination>{af188b73-f049-4a25-a48b-c6d13688aac7}</destination>

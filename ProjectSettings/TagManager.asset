@@ -15,6 +15,7 @@ TagManager:
   - Metal
   - Ground
   - SoundManager
+  - Restart
   layers:
   - Default
   - TransparentFX

@@ -29,8 +29,14 @@ namespace Brackeys9
 
         private IEnumerator LoadCurrentLevel()
         {
-            GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>().canMove =
-                false;
+            if (GameObject.FindGameObjectWithTag("Player"))
+            {
+                GameObject
+                    .FindGameObjectWithTag("Player")
+                    .GetComponent<PlayerController>()
+                    .canMove = false;
+            }
+
             _anim.Play("Out");
             yield return new WaitForSeconds(1.5f);
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
@@ -43,8 +49,14 @@ namespace Brackeys9
 
         private IEnumerator LoadNextLevel()
         {
-            GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>().canMove =
-                false;
+            if (GameObject.FindGameObjectWithTag("Player"))
+            {
+                GameObject
+                    .FindGameObjectWithTag("Player")
+                    .GetComponent<PlayerController>()
+                    .canMove = false;
+            }
+
             yield return new WaitForSeconds(1f);
             _anim.Play("Out");
             yield return new WaitForSeconds(1.5f);

@@ -39,6 +39,8 @@ namespace Brackeys9.Entity
         private Dictionary<Transform, IMovable> _passengerDictionary =
             new Dictionary<Transform, IMovable>();
 
+        private bool _hasPressedButton;
+
         public override void Awake()
         {
             base.Awake();
@@ -53,6 +55,13 @@ namespace Brackeys9.Entity
         public void ShouldMove()
         {
             _shouldMove = true;
+            _hasPressedButton = true;
+            Invoke(nameof(ButtonPressed), 0.1f);
+        }
+
+        private void ButtonPressed()
+        {
+            _hasPressedButton = false;
         }
 
         public override void Update()
@@ -95,7 +104,10 @@ namespace Brackeys9.Entity
 
             if (_isControlled)
             {
-                if (Vector2.Distance(transform.position, _globalWaypoints[toWaypointIndex]) < 0.05f)
+                if (
+                    Vector2.Distance(transform.position, _globalWaypoints[toWaypointIndex]) < 0.01f
+                    && !_hasPressedButton
+                )
                 {
                     transform.position = _globalWaypoints[toWaypointIndex];
                     _shouldMove = false;

@@ -39,6 +39,8 @@ namespace Brackeys9.Entity.Player
 
         public bool isCornerCorrecting;
 
+        public GameObject ui;
+
         public PlayerData Data
         {
             get => _data;
@@ -139,6 +141,8 @@ namespace Brackeys9.Entity.Player
 
             Coll.Coll.faceDir = 1;
             Coll.canCornerCorrect = true;
+
+            ui = GameObject.FindGameObjectWithTag("Restart");
         }
 
         private void EnableMovement()

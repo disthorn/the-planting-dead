@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using Brackeys9.Entity;
+using FMODUnity;
 using UnityEngine.Events;
 
 namespace Brackeys9
@@ -16,6 +17,9 @@ namespace Brackeys9
 
         [SerializeField]
         private UnityEvent _finished;
+
+        [SerializeField]
+        private EventReference _win;
 
         private void Awake()
         {
@@ -42,6 +46,8 @@ namespace Brackeys9
             _vegetable.GetComponent<BoxCollider2D>().enabled = false;
 
             _anim.Play("GoalFinishLevel");
+
+            RuntimeManager.PlayOneShot(_win);
 
             FinishLevel();
         }

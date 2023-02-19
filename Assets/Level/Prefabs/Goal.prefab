@@ -51,6 +51,13 @@ MonoBehaviour:
   _finished:
     m_PersistentCalls:
       m_Calls: []
+  _win:
+    Guid:
+      Data1: -603634013
+      Data2: 1091124423
+      Data3: 1003638694
+      Data4: -1826508495
+    Path: event:/SFX/Win
 --- !u!61 &666779615171390055
 BoxCollider2D:
   m_ObjectHideFlags: 0
