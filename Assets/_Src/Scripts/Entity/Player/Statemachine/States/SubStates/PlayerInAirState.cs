@@ -84,6 +84,7 @@ namespace Brackeys9.Entity.Player
             }
             else
             {
+                _controller.Coll.canCornerCorrect = true;
                 _controller.isCornerCorrecting = false;
             }
         }

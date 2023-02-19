@@ -24,6 +24,33 @@ MonoBehaviour:
   IsGlobal: 0
   Labels: []
   Exists: 1
+--- !u!114 &-1182653720936597420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Music/Track1
+  m_EditorClassIdentifier: 
+  Path: event:/Music/Track1
+  Guid:
+    Data1: 522388222
+    Data2: 1295536564
+    Data3: -2123066747
+    Data4: -1409068165
+  Banks:
+  - {fileID: 3721856046629940228}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 149000
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50,12 +77,13 @@ MonoBehaviour:
   - {fileID: 8467968572239745561}
   - {fileID: 7707606069302628961}
   - {fileID: 6257523121613710282}
+  - {fileID: -1182653720936597420}
   EditorParameters: []
   MasterBanks:
   - {fileID: 8333155015350208111}
   StringsBanks:
   - {fileID: 180018192914344169}
-  cacheTime: 638123464813926507
+  cacheTime: 638123738901510826
   cacheVersion: 131601
 --- !u!114 &180018192914344169
 MonoBehaviour:
@@ -72,10 +100,10 @@ MonoBehaviour:
   Path: Assets/Sound/FMOD/Brackeys9/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638123464813356020
+  lastModified: 638123738900880284
   FileSizes:
   - Name: Desktop
-    Value: 1258
+    Value: 1314
   Exists: 1
 --- !u!114 &1538485730315623102
 MonoBehaviour:
@@ -148,10 +176,10 @@ MonoBehaviour:
   Path: Assets/Sound/FMOD/Brackeys9/Build/Desktop/Ambiance.bank
   Name: Ambiance
   StudioPath: bank:/Ambiance
-  lastModified: 638123464813901483
+  lastModified: 638123738901310654
   FileSizes:
   - Name: Desktop
-    Value: 384544
+    Value: 384672
   Exists: 1
 --- !u!114 &3721856046629940228
 MonoBehaviour:
@@ -168,10 +196,10 @@ MonoBehaviour:
   Path: Assets/Sound/FMOD/Brackeys9/Build/Desktop/Music.bank
   Name: Music
   StudioPath: bank:/Music
-  lastModified: 638123464813926507
+  lastModified: 638123738901510826
   FileSizes:
   - Name: Desktop
-    Value: 494
+    Value: 1776288
   Exists: 1
 --- !u!114 &5213156852350837846
 MonoBehaviour:
@@ -195,7 +223,7 @@ MonoBehaviour:
   - {fileID: 3385610995053895336}
   IsStream: 1
   Is3D: 0
-  IsOneShot: 1
+  IsOneShot: 0
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
@@ -215,10 +243,10 @@ MonoBehaviour:
   Path: Assets/Sound/FMOD/Brackeys9/Build/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 638123464813711326
+  lastModified: 638123738901120490
   FileSizes:
   - Name: Desktop
-    Value: 40064
+    Value: 41248
   Exists: 1
 --- !u!114 &5295896035176145285
 MonoBehaviour:
@@ -364,7 +392,7 @@ MonoBehaviour:
   Path: Assets/Sound/FMOD/Brackeys9/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638123464813341005
+  lastModified: 638123738900865273
   FileSizes:
   - Name: Desktop
     Value: 1194

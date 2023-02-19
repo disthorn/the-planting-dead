@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using Brackeys9.Entity.Player;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -9,6 +10,17 @@ namespace Brackeys9
     {
         [SerializeField]
         private Animator _anim;
+
+        [SerializeField]
+        private GameObject _soundManager;
+
+        private void Awake()
+        {
+            if (!GameObject.FindGameObjectWithTag("SoundManager"))
+            {
+                Instantiate(_soundManager);
+            }
+        }
 
         public void Reload()
         {
@@ -48,17 +60,5 @@ namespace Brackeys9
                 SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
             }
         }
-
-        private void OnEnable()
-        {
-            SceneManager.sceneLoaded += OnSceneLoaded;
-        }
-
-        private void OnDisable()
-        {
-            SceneManager.sceneLoaded -= OnSceneLoaded;
-        }
-
-        private void OnSceneLoaded(Scene scene, LoadSceneMode mode) { }
     }
 }

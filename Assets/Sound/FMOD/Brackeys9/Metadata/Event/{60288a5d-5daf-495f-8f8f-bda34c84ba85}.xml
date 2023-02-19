@@ -126,6 +126,7 @@
 		</property>
 		<relationship name="modulators">
 			<destination>{0bd65bdd-ac66-4f09-b575-5fb3b0aa755c}</destination>
+			<destination>{735fdf98-cfbb-44ca-8fbd-268393d06962}</destination>
 		</relationship>
 		<relationship name="audioFile">
 			<destination>{ff11d845-2a61-4ad3-aca4-3008d5490609}</destination>
@@ -162,6 +163,7 @@
 		</property>
 		<relationship name="modulators">
 			<destination>{f1e4c828-fac5-4a56-9728-82ba95274024}</destination>
+			<destination>{65507c7c-5d8d-446c-a66a-63126b821703}</destination>
 		</relationship>
 		<relationship name="audioFile">
 			<destination>{12731f50-23a8-48b6-ab00-16a3b72c396b}</destination>
@@ -199,6 +201,14 @@
 			<value>20.8333321</value>
 		</property>
 	</object>
+	<object class="RandomizerModulator" id="{735fdf98-cfbb-44ca-8fbd-268393d06962}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>volume</value>
+		</property>
+		<property name="amount">
+			<value>3</value>
+		</property>
+	</object>
 	<object class="Automator" id="{17c4644a-e33b-40c4-aa00-6d6cf1245066}">
 		<property name="nameOfPropertyBeingAutomated">
 			<value>volume</value>
@@ -219,6 +229,14 @@
 		</property>
 		<property name="amount">
 			<value>20.8333321</value>
+		</property>
+	</object>
+	<object class="RandomizerModulator" id="{65507c7c-5d8d-446c-a66a-63126b821703}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>volume</value>
+		</property>
+		<property name="amount">
+			<value>3</value>
 		</property>
 	</object>
 	<object class="Automator" id="{b686d5db-6c7c-4b34-8318-6222d61b7ccd}">

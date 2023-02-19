@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="AudioFile" id="{edb4cc99-a29f-432c-b169-9aa19878fc4c}">
+		<property name="assetPath">
+			<value>Track1Tail.ogg</value>
+		</property>
+		<property name="isStreaming">
+			<value>true</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>149</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{4db73c3d-0d95-479b-9408-cdea4298b661}</destination>
+		</relationship>
+	</object>
+</objects>

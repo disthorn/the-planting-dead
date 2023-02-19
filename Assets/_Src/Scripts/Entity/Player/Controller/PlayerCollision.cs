@@ -317,13 +317,13 @@ namespace Brackeys9.Entity.Player
                     var hitFarRight = Physics2D.Raycast(
                         hitFarRightOrigin,
                         Vector2.up,
-                        0.2f,
+                        0.4f,
                         collisionMask
                     );
                     var hitRight = Physics2D.Raycast(
                         hitRightOrigin,
                         Vector2.up,
-                        0.2f,
+                        0.4f,
                         collisionMask
                     );
 
@@ -355,10 +355,10 @@ namespace Brackeys9.Entity.Player
                     var hitFarLeft = Physics2D.Raycast(
                         hitFarLeftOrigin,
                         Vector2.up,
-                        0.2f,
+                        0.4f,
                         collisionMask
                     );
-                    var hitLeft = Physics2D.Raycast(hitLeftOrigin, Vector2.up, 0.2f, collisionMask);
+                    var hitLeft = Physics2D.Raycast(hitLeftOrigin, Vector2.up, 0.4f, collisionMask);
 
                     if (!hitLeft && hitFarLeft)
                     {
@@ -367,7 +367,10 @@ namespace Brackeys9.Entity.Player
                         var hit = Physics2D.Raycast(origin, Vector2.left, 0.5f, collisionMask);
 
                         if (!hit)
+                        {
+                            canCornerCorrect = true;
                             return 0f;
+                        }
 
                         canCornerCorrect = false;
                         return Mathf.Abs(hitFarLeft.point.x - hit.point.x);

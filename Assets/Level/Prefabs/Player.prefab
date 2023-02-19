@@ -65,6 +65,8 @@ MonoBehaviour:
   _reloaded:
     m_PersistentCalls:
       m_Calls: []
+  isCornerCorrecting: 0
+  canCornerCorrect: 0
   _ghostAnimator: {fileID: 9100000, guid: 98c28609b40b6ef4c94064ca4aa820aa, type: 2}
   _robotAnimator: {fileID: 9100000, guid: aea3b8c952d37824891e83064f4a7449, type: 2}
   _carryAnimator: {fileID: 9100000, guid: a1375cc10c33f7d4f90261f10b777cd9, type: 2}
@@ -108,7 +110,8 @@ MonoBehaviour:
   _highlightMask:
     serializedVersion: 2
     m_Bits: 768
-  _offset: {x: 0.2, y: 0}
+  _offset: {x: 0.1, y: 0}
+  canCornerCorrect: 0
 --- !u!114 &666336863572715057
 MonoBehaviour:
   m_ObjectHideFlags: 0

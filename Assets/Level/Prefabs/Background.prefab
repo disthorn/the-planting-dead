@@ -110,7 +110,7 @@ GameObject:
   - component: {fileID: 7463359709836133876}
   - component: {fileID: 7463359709836133879}
   m_Layer: 0
-  m_Name: OceanSunset1
+  m_Name: Ocean1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -306,7 +306,7 @@ GameObject:
   - component: {fileID: 7463359710493819338}
   - component: {fileID: 7463359710493819341}
   m_Layer: 0
-  m_Name: OceanSunset0
+  m_Name: Ocean0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -403,7 +403,7 @@ GameObject:
   - component: {fileID: 7463359710549945350}
   - component: {fileID: 7463359710549945351}
   m_Layer: 0
-  m_Name: OceanSunset3
+  m_Name: Ocean3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -586,7 +586,7 @@ GameObject:
   - component: {fileID: 7463359711334558756}
   - component: {fileID: 7463359711334558759}
   m_Layer: 0
-  m_Name: OceanSunset2
+  m_Name: Ocean2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -807,5 +807,5 @@ Transform:
   - {fileID: 7463359711576561523}
   - {fileID: 7463359711005162859}
   m_Father: {fileID: 0}
-  m_RootOrder: 14
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

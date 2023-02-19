@@ -38,7 +38,6 @@ namespace Brackeys9.Entity.Player
         private UnityEvent _reloaded;
 
         public bool isCornerCorrecting;
-        public bool canCornerCorrect;
 
         public PlayerData Data
         {

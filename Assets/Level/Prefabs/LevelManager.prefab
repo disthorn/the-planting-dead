@@ -324,3 +324,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _anim: {fileID: 1001588750}
+  _soundManager: {fileID: 3225024977923514429, guid: ee65071b1a7eb96418f2e2434150eccb, type: 3}
